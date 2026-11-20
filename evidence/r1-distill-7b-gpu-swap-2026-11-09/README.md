@@ -100,7 +100,7 @@ carry identical token ids, per-step fingerprints and logits hashes on all 92 che
 A signature authenticates a record relative to a key. It does not independently prove which machine executed it, or
 that its answer is correct. Reproduction is the separate check: identical token ids and per-step fingerprints from an
 independent run. The [public replay package](../../downloads/luxi-replay-demo/) lets anyone run that check on the
-short replay and, with a 24 GB or larger GPU, on all 136 answers.
+short replay and on all 136 answers (22 GB minimum; tested on 24 GB+ cards).
 
 ## Completeness
 
