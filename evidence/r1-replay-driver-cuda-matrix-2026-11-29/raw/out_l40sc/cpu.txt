@@ -1,0 +1,1 @@
+Model name:                           AMD EPYC 7453 28-Core Processor

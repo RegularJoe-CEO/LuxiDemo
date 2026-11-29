@@ -1,0 +1,2 @@
+index, name, pci.bus_id, compute_cap, memory.total [MiB], driver_version, power.limit [W]
+0, NVIDIA GeForce RTX 5090, 00000000:00:0A.0, 12.0, 32607 MiB, 595.112.07, 575.00 W

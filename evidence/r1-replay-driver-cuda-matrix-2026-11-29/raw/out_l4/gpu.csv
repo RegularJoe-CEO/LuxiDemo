@@ -1,0 +1,2 @@
+index, name, pci.bus_id, compute_cap, memory.total [MiB], driver_version, power.limit [W]
+0, NVIDIA L4, 00000000:04:00.0, 8.9, 23034 MiB, 595.112.07, 72.00 W

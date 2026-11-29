@@ -1,0 +1,2 @@
+index, name, pci.bus_id, compute_cap, memory.total [MiB], driver_version, power.limit [W]
+0, NVIDIA A40, 00000000:CE:00.0, 8.6, 46068 MiB, 595.112.07, 300.00 W

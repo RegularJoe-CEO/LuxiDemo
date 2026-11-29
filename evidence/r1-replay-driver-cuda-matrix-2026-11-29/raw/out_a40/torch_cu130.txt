@@ -1,0 +1,1 @@
+torch 2.13.0+cu130 cuda 13.0 cudnn 92000 avail True

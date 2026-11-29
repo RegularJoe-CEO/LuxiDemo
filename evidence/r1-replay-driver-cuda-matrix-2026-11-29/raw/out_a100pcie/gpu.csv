@@ -1,0 +1,2 @@
+index, name, pci.bus_id, compute_cap, memory.total [MiB], driver_version, power.limit [W]
+0, NVIDIA A100 80GB PCIe, 00000000:01:00.0, 8.0, 81920 MiB, 595.112.07, 300.00 W
