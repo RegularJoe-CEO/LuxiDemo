@@ -1,0 +1,26 @@
+start 2026-11-29T22:31:34Z device NVIDIA GeForce RTX 3090 slots 32 maxctx 16823 rows 136 engine 795c71736e22e2f6 LX_V20=2 pages 770 (7.34 MB each)
+  t=     30s rows 0/136 jobs 0/17 active 32 tokens 53536 tok/s 1784 J 9403 pages 464/770 pauses 0
+  t=     60s rows 3/136 jobs 0/17 active 32 tokens 96579 tok/s 1609 J 18487 pages 733/770 pauses 0
+  t=     90s rows 17/136 jobs 0/17 active 32 tokens 129617 tok/s 1440 J 25509 pages 613/770 pauses 0
+  t=    120s rows 26/136 jobs 2/17 active 32 tokens 162138 tok/s 1351 J 32431 pages 560/770 pauses 0
+  t=    150s rows 34/136 jobs 2/17 active 32 tokens 194146 tok/s 1294 J 39338 pages 661/770 pauses 0
+  t=    180s rows 45/136 jobs 2/17 active 32 tokens 225933 tok/s 1255 J 46235 pages 648/770 pauses 0
+  t=    210s rows 48/136 jobs 4/17 active 27 tokens 255931 tok/s 1218 J 53179 pages 766/770 pauses 7
+  t=    240s rows 52/136 jobs 4/17 active 20 tokens 277797 tok/s 1157 J 60288 pages 747/770 pauses 15
+  t=    270s rows 55/136 jobs 4/17 active 19 tokens 294497 tok/s 1090 J 67363 pages 762/770 pauses 19
+  t=    300s rows 60/136 jobs 4/17 active 24 tokens 312025 tok/s 1040 J 74552 pages 769/770 pauses 23
+  t=    330s rows 67/136 jobs 6/17 active 32 tokens 333990 tok/s 1012 J 81587 pages 653/770 pauses 40
+  t=    360s rows 71/136 jobs 7/17 active 29 tokens 365033 tok/s 1014 J 88614 pages 769/770 pauses 46
+  t=    390s rows 83/136 jobs 7/17 active 32 tokens 388203 tok/s 995 J 95587 pages 753/770 pauses 61
+  t=    420s rows 96/136 jobs 8/17 active 32 tokens 422712 tok/s 1006 J 102600 pages 594/770 pauses 61
+  t=    450s rows 116/136 jobs 11/17 active 20 tokens 455753 tok/s 1012 J 109812 pages 448/770 pauses 61
+  t=    480s rows 126/136 jobs 14/17 active 10 tokens 476150 tok/s 991 J 116964 pages 284/770 pauses 61
+  t=    510s rows 126/136 jobs 14/17 active 10 tokens 490880 tok/s 962 J 124030 pages 401/770 pauses 61
+  t=    540s rows 126/136 jobs 14/17 active 10 tokens 504360 tok/s 934 J 131075 pages 506/770 pauses 61
+  t=    570s rows 127/136 jobs 14/17 active 9 tokens 516694 tok/s 906 J 138100 pages 551/770 pauses 61
+  t=    600s rows 129/136 jobs 16/17 active 7 tokens 527374 tok/s 879 J 145137 pages 443/770 pauses 61
+  t=    630s rows 133/136 jobs 16/17 active 3 tokens 534816 tok/s 849 J 152203 pages 227/770 pauses 61
+  t=    660s rows 133/136 jobs 16/17 active 3 tokens 539814 tok/s 818 J 159287 pages 266/770 pauses 61
+  t=    690s rows 135/136 jobs 16/17 active 1 tokens 542674 tok/s 786 J 166207 pages 102/770 pauses 61
+  t=    720s rows 135/136 jobs 16/17 active 1 tokens 544491 tok/s 756 J 173104 pages 117/770 pauses 61
+DONE {"tokens": 546114, "steps": 31368, "prefill_s": 14.762, "decode_s": 730.115, "rows_done": 136, "jobs_done": 17, "pages": 770, "page_MB": 7.34, "pauses": 61, "resumes": 61, "rerun_tokens": 59897, "peak_active": 32, "peak_pages": 770, "split": true, "plane_pages": 64, "plane_page_MB": 5.62, "wall_s": 747.7, "board_J": 179387.5, "tok_s": 730.4, "J_per_tok": 0.329, "device": "NVIDIA GeForce RTX 3090", "slots": 32, "maxctx": 16823, "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36", "engine_mode": "LX_V20=2", "jobs": 17, "build": {"build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694", "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"}, "deck": "default", "cmb3": "default", "energy": "NVML board energy counter (GPU board only, not wall)"}

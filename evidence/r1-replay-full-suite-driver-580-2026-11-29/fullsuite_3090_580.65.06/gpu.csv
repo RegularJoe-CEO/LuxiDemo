@@ -1,0 +1,2 @@
+index, name, pci.bus_id, compute_cap, memory.total [MiB], driver_version, power.limit [W]
+0, NVIDIA GeForce RTX 3090, 00000000:01:00.0, 8.6, 24576 MiB, 580.65.06, 330.00 W
