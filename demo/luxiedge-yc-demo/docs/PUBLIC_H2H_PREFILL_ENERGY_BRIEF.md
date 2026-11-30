@@ -1,4 +1,6 @@
-# LuxiEdge vs vLLM 0.25.1 - Throughput & Energy on H100
+# LuxiEdge vs vLLM 0.25.1 - Throughput on H100 (historical, September 2026)
+
+> **Energy columns are historical measurements only.** LuxiEdge makes no energy-per-token or energy-efficiency claim. Later tests (November 2026) showed no per-token energy advantage over vLLM, so energy is not part of the LuxiEdge story. The joule figures below are kept unchanged as part of the September 2026 record.
 
 **Document type:** Shareable technical brief  
 **Status:** Measured on one NVIDIA H100 SXM, Qwen2-7B-Instruct  
@@ -8,7 +10,7 @@
 
 ## Summary
 
-Luxi runs Qwen2-7B on an H100 with bit-identical results across every batch size we tested (1, 16 and 64 when generating tokens; 1 against 16, 4 and 2 on 2k, 8k and 32k-token prompts), across repeated runs and separate processes. On long prompts (2k to 32k tokens) it is 3–7% faster than vLLM 0.25.1 and uses 2–5% less energy per token. When generating tokens it matches vLLM's speed but uses 2–7% more energy per token. Against vLLM's own deterministic (batch-invariant) mode, Luxi is faster and uses less energy on every test, including 1.5–2.7× faster token generation with 16–50% less energy.
+Luxi runs Qwen2-7B on an H100 with bit-identical results across every batch size we tested (1, 16 and 64 when generating tokens; 1 against 16, 4 and 2 on 2k, 8k and 32k-token prompts), across repeated runs and separate processes. On long prompts (2k to 32k tokens) it was 3–7% faster than vLLM 0.25.1. When generating tokens it matched vLLM's speed. Against vLLM's own deterministic (batch-invariant) mode, Luxi was faster on every test, including 1.5–2.7× faster token generation.
 
 ---
 

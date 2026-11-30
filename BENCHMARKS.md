@@ -4,7 +4,9 @@ Measured 2026-09-25/26 on NVIDIA H100 SXM GPUs (the vLLM and SGLang runs used se
 
 ## Headline
 
-Luxi runs Qwen2-7B on an H100 with bit-identical results across every batch size we tested (1, 16 and 64 when generating tokens; 1 against 16, 4 and 2 on 2k, 8k and 32k-token prompts), across repeated runs and separate processes. On long prompts (2k to 32k tokens) it is 3–7% faster than vLLM 0.25.1 and uses 2–5% less energy per token. When generating tokens it matches vLLM's speed but uses 2–7% more energy per token. Against vLLM's own deterministic (batch-invariant) mode, Luxi is faster and uses less energy on every test, including 1.5–2.7× faster token generation with 16–50% less energy. It also beats SGLang's deterministic mode on every test, at 1.18–1.24× faster on 2k–32k prompts with 14–19% less energy per token, and 1.21–2.86× faster generation.
+Luxi runs Qwen2-7B on an H100 with bit-identical results across every batch size we tested (1, 16 and 64 when generating tokens; 1 against 16, 4 and 2 on 2k, 8k and 32k-token prompts), across repeated runs and separate processes. On long prompts (2k to 32k tokens) it was 3–7% faster than vLLM 0.25.1. When generating tokens it matched vLLM's speed. Against vLLM's own deterministic (batch-invariant) mode, Luxi was faster on every test, including 1.5–2.7× faster token generation. It also beat SGLang's deterministic mode on every test, at 1.18–1.24× faster on 2k–32k prompts and 1.21–2.86× faster generation.
+
+> **Energy columns are historical measurements only.** LuxiEdge makes no energy-per-token or energy-efficiency claim. Later tests (November 2026) showed no per-token energy advantage over vLLM, so energy is not part of the LuxiEdge story. The joule figures below are kept unchanged as part of the September 2026 record.
 
 Overview for inference buyers: [`INFERENCE.md`](INFERENCE.md) · What was and wasn't tested: [`TEST_SCOPE.md`](TEST_SCOPE.md)
 
@@ -44,7 +46,7 @@ Throughput in prompt tokens/s and energy in joules (J) per prompt token.
 - vLLM's batch-invariant mode was identical in all cases tested.
 - Gate rows, Hugging Face comparisons and the vLLM batch probes: [`evidence/h100-qwen2-7b-vs-vllm-0.25.1-2026-09-25/gates/`](evidence/h100-qwen2-7b-vs-vllm-0.25.1-2026-09-25/gates/)
 
-## Why generation uses more energy
+## Why Luxi pins one GEMM setup per shape
 
 To stay batch-invariant, Luxi pins one GEMM configuration per matrix shape at every batch size, while vLLM switches to a low-power small-tile GEMM at batch 1. Luxi's deterministic FA3 decode setting (num_splits=1) takes about 19.2 µs per layer versus vLLM's 13.2 µs. The faster split setting broke batch invariance, so it was rejected.
 
@@ -65,16 +67,16 @@ Engine labels in that file: `vllm_default` = vLLM 0.25.1 default · `vllm_BI` = 
 
 Measured 2026-09-26 on a second H100 SXM pod (RunPod, US-NE-1), not the pod used for the vLLM tables above. Numbers are medians of 6 runs.
 
-Against SGLang's deterministic mode, Luxi is faster and uses less energy on every test:
+Against SGLang's deterministic mode, Luxi was faster on every test:
 
-- SGLang deterministic, bf16: on 2k to 32k prompts Luxi is 1.18–1.20× faster with 14–17% less energy per token. Generation is 1.21–1.26× faster with 10–13% less energy per token.
-- SGLang deterministic, fp16: on 2k to 32k prompts Luxi is 1.21–1.24× faster with 17–19% less energy per token. Generation is 1.72–2.86× faster with 24–51% less energy per token.
+- SGLang deterministic, bf16: on 2k to 32k prompts Luxi is 1.18–1.20× faster. Generation is 1.21–1.26× faster.
+- SGLang deterministic, fp16: on 2k to 32k prompts Luxi is 1.21–1.24× faster. Generation is 1.72–2.86× faster.
 - On 1k-token prompts Luxi is 1.20–1.27× faster than the bf16 mode and 1.23–1.68× faster than the fp16 mode.
 
 Against normal SGLang (not batch-invariant):
 
-- On prompts of 1k to 32k tokens Luxi is 0.3–8.5% faster and uses 0.5–7% less energy per token (2k to 32k: 1.3–4.6% faster, 1.0–4.1% less energy).
-- When generating tokens the speed is about equal (Luxi is 1.5% slower at batch 1 and 2.3–4.3% faster at batch 16 and 64) and Luxi uses 1–7% more energy per token.
+- On prompts of 1k to 32k tokens Luxi is 0.3–8.5% faster (2k to 32k: 1.3–4.6% faster).
+- When generating tokens the speed is about equal (Luxi is 1.5% slower at batch 1 and 2.3–4.3% faster at batch 16 and 64).
 
 ### Prefill (prompts)
 

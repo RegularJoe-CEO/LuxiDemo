@@ -125,8 +125,7 @@ What the cross-machine claim for this build covers: the 32-token replay produced
 fingerprints as the signed November 9 H100 NVL short record on the three GPU types and the three CPUs listed; the full
 136-answer suite matched the 17 signed November 9 H100 NVL records on the three GPU types listed. Other GPU types listed
 under Requirements are compiled for but were not run with this build. The CPU path covers the short replay only; no CPU
-full-suite result is claimed. Full-suite timings are single runs; the A6000 run used 0.362 GPU-board joules per output
-token, the RTX 5090 0.230 and the A40 0.424 (NVML board energy, not wall power).
+full-suite result is claimed. Full-suite timings are single runs.
 
 ## Identity
 

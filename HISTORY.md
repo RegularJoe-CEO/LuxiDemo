@@ -39,8 +39,7 @@ Those packs remain public without rewriting their raw results.
 ### July 21 to 22, 2026: packing and runtime breakthrough
 
 The private engine reduced attention launches, integrated a pinned Flash
-backend, improved multi-sequence packing, and crossed the project’s peer-energy
-gate under local testing. These engineering records explain the step change
+backend, and improved multi-sequence packing under local testing. These engineering records explain the step change
 between the July 11 historical pack and Version 99.
 
 ### July 23, 2026: Version 99 technician-operated measurement
@@ -49,9 +48,8 @@ A TESTfort technician ran the frozen matched-prefill protocol on one H100.
 LuxiEdge measured:
 
 - 28,374.7 prefill positions/s
-- 0.018718 GPU-board J/position
-- 80.60% of default-vLLM throughput with 3.10% lower board energy
-- 91.78% of batch-invariant-vLLM throughput with 9.15% lower board energy
+- 80.60% of default-vLLM throughput
+- 91.78% of batch-invariant-vLLM throughput
 
 The current public pack preserves the technician attestation, per-run table,
 arithmetic audit, anomaly log, and selected receipts. The signed narrative is
@@ -97,7 +95,7 @@ the option book.
 
 Prefill (2k to 32k-token prompts) and decode measured against vLLM 0.25.1
 default and batch-invariant modes on one H100 SXM, with engines alternated in
-matched blocks, 6 runs per cell, and NVML energy. Tables, method, determinism
+matched blocks and 6 runs per cell. Tables, method, determinism
 and disclosure: [`BENCHMARKS.md`](BENCHMARKS.md).
 
 On September 26 the same tests ran against SGLang 0.5.19 deterministic and
@@ -110,23 +108,14 @@ The opening page used to carry this summary, which still lives in
 on an H100 with bit-identical results across every batch size tested (1, 16,
 and 64 when generating tokens; 1 against 16, 4, and 2 on 2k, 8k, and 32k-token
 prompts), across repeated runs and separate processes. On long prompts (2k to
-32k tokens) it was 3 to 7 percent faster than vLLM 0.25.1 and used 2 to 5
-percent less energy per token. When generating tokens it matched vLLM's speed
-and used 2 to 7 percent more energy per token. Against vLLM's batch-invariant
-mode, Luxi was faster and used less energy on every test in that pack,
-including 1.5 to 2.7 times faster token generation with 16 to 50 percent less
-energy. It also beat SGLang's deterministic mode on every test in that pack,
-at 1.18 to 1.24 times faster on 2k to 32k prompts with 14 to 19 percent less
-energy per token, and 1.21 to 2.86 times faster generation.
+32k tokens) it was 3 to 7 percent faster than vLLM 0.25.1. When generating tokens it matched vLLM's speed. Against vLLM's batch-invariant mode, Luxi was faster on every test in that pack, including 1.5 to 2.7 times faster token generation. It also beat SGLang's deterministic mode on every test in that pack, at 1.18 to 1.24 times faster on 2k to 32k prompts and 1.21 to 2.86 times faster generation. LuxiEdge makes no energy-per-token claim.
 
 ### October 10 to 11, 2026: orbital proofs, Citra, and the product page
 
 The public proof folders landed on main: jaxsgp4 GPU versus CPU, Luxi SGP4
 byte match, and the OrbVeil catalog. A later H100 session repeated the
 keplemon 1.649 m ISS gap at commit `67d6497` and relaunched the published
-near-earth Luxi hashes. The OrbVeil catalog was not run on that GPU. Job 3
-CPU joules from Apple powermetrics are estimates in
-[`proofs/job3-powermetrics`](proofs/job3-powermetrics/). The line-by-line
+near-earth Luxi hashes. The OrbVeil catalog was not run on that GPU. The line-by-line
 record is [`RESULTS.md`](RESULTS.md). The opening page is now the product
 page. LuxiRisk is the featured download.
 
@@ -144,12 +133,11 @@ Use each pack’s original:
 - precision
 - hardware
 - timing window
-- energy boundary
 - comparator
 
-Do not combine a throughput number from one pack with watts from another.
+Do not combine a throughput number from one pack with a number from another.
 Do not carry a result from a research lane into a faithful-model lane.
-Do not treat numerical-engine ops/s as option-book thr or as inference thr/J.
+Do not treat numerical-engine ops/s as option-book or inference throughput.
 
 The current index is [`evidence/README.md`](evidence/README.md).
 Measured tables: [`RESULTS.md`](RESULTS.md).

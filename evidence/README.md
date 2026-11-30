@@ -62,9 +62,9 @@ Qwen2-7B-Instruct and earlier engine builds. These speed, energy and determinism
 
 [`h100-qwen2-7b-vs-vllm-0.25.1-2026-09-25/`](h100-qwen2-7b-vs-vllm-0.25.1-2026-09-25/) · tables and method: [`../BENCHMARKS.md`](../BENCHMARKS.md)
 
-- Long prompts (2k to 32k tokens): 3–7% faster than vLLM 0.25.1, 2–5% less energy per token
-- Token generation: matches vLLM's speed, 2–7% more energy per token
-- vs vLLM batch-invariant mode: faster and less energy on every test
+- Long prompts (2k to 32k tokens): 3–7% faster than vLLM 0.25.1
+- Token generation: matches vLLM's speed
+- vs vLLM batch-invariant mode: faster on every test
 - Bit-identical output across every batch size tested (1, 16 and 64 when generating; 1 against 16, 4 and 2 on long prompts)
 - Includes per-run rows, gate rows and Hugging Face comparisons
 
@@ -73,8 +73,8 @@ Qwen2-7B-Instruct and earlier engine builds. These speed, energy and determinism
 [`h100-qwen2-7b-vs-sglang-0.5.19-2026-09-26/`](h100-qwen2-7b-vs-sglang-0.5.19-2026-09-26/) · tables and method: [`../BENCHMARKS.md`](../BENCHMARKS.md)
 
 - Different H100 pod from the vLLM pack; do not mix absolute numbers across the two packs
-- vs SGLang deterministic mode (fp16 and bf16): faster and less energy on every test; 2k to 32k prompts 1.18–1.24× faster with 14–19% less energy per token, generation 1.21–2.86× faster
-- vs normal SGLang: 2k to 32k prompts 1.3–4.6% faster with 1.0–4.1% less energy per token; generation about equal speed with 1–7% more energy per token
+- vs SGLang deterministic mode (fp16 and bf16): faster on every test; 2k to 32k prompts 1.18–1.24× faster, generation 1.21–2.86× faster
+- vs normal SGLang: 2k to 32k prompts 1.3–4.6% faster; generation about equal speed
 - Includes per-run rows, gate results and setup logs
 
 ### Qwen2-7B output drift under batching and live traffic on H100 - 2026-09-26
