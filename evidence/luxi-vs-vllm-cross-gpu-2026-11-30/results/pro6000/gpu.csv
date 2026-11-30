@@ -1,0 +1,2 @@
+name, driver_version, vbios_version, compute_cap, memory.total [MiB], power.limit [W]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.112.07, 98.02.8D.00.01, 12.0, 97887 MiB, 600.00 W

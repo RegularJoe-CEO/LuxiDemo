@@ -1,0 +1,1258 @@
+{
+ "gpus": {
+  "a100sxm": {
+   "gpu_csv": "NVIDIA A100-SXM4-80GB, 595.112.07, 92.00.9E.00.16, 8.0, 81920 MiB, 400.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA A100-SXM4-80GB",
+     "compute_capability": "8.0",
+     "memory_gb": 85.1,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_80 (A100 class)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 437.4,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 1.7910354321356863,
+     "decode_s": 399.4494495149702,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 4224,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 404.4,
+     "board_J": 125230.5,
+     "tok_s": 1350.3,
+     "J_per_tok": 0.2293,
+     "device": "NVIDIA A100-SXM4-80GB",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "efa082d81d99038746d22a5979f7d15777ad747cf766d39e573efcbf4bd8e6cf",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": true,
+   "vllm_meta": {
+    "device": "NVIDIA A100-SXM4-80GB",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "bi": true,
+    "model": "/root/m_r1",
+    "secs": 285.9,
+    "load_s": 73.6,
+    "gen_tokens": 505928,
+    "tok_s": 1769.8
+   }
+  },
+  "a40": {
+   "gpu_csv": "NVIDIA A40, 595.112.07, 94.02.5C.00.03, 8.6, 46068 MiB, 300.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA A40",
+     "compute_capability": "8.6",
+     "memory_gb": 47.7,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_86 (RTX 30 series, RTX A6000, A40)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 812.3,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 2.807893348392099,
+     "decode_s": 791.2725038058124,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 4224,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 797.5,
+     "board_J": 227670.3,
+     "tok_s": 684.8,
+     "J_per_tok": 0.4169,
+     "device": "NVIDIA A40",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "edd01e40c61412d18a4ec67b937843cdd1e7bb898c02b7ffd9da7786b1c9f8a1",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": true,
+   "vllm_meta": {
+    "device": "NVIDIA A40",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "bi": true,
+    "model": "/root/m_r1",
+    "secs": 521.2,
+    "load_s": 71.4,
+    "gen_tokens": 505928,
+    "tok_s": 970.8
+   }
+  },
+  "h100nvl": {
+   "gpu_csv": "NVIDIA H100 NVL, 595.112.07, 96.00.74.00.11, 9.0, 95830 MiB, 310.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA H100 NVL",
+     "compute_capability": "9.0",
+     "memory_gb": 100.0,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_90 (H100, H200)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 282.8,
+    "weights_checksum_s": 0.02,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 1.490576523821801,
+     "decode_s": 268.84739992022514,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 4224,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 272.5,
+     "board_J": 83562.8,
+     "tok_s": 2003.7,
+     "J_per_tok": 0.153,
+     "device": "NVIDIA H100 NVL",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "bd44b4babca187888fb4d0ca8229a00452b5930badbad1964ea442aa3bbae096",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": true,
+   "vllm_meta": {
+    "device": "NVIDIA H100 NVL",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "bi": true,
+    "model": "/root/m_r1",
+    "secs": 137.5,
+    "load_s": 50.9,
+    "gen_tokens": 518939,
+    "tok_s": 3773.2
+   }
+  },
+  "h100sxm": {
+   "gpu_csv": "NVIDIA H100 80GB HBM3, 595.112.07, 96.00.89.00.01, 9.0, 81559 MiB, 700.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA H100 80GB HBM3",
+     "compute_capability": "9.0",
+     "memory_gb": 85.0,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_90 (H100, H200)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 241.8,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 1.1380526586435735,
+     "decode_s": 224.76517462311313,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 4224,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 228.4,
+     "board_J": 103818.7,
+     "tok_s": 2390.7,
+     "J_per_tok": 0.1901,
+     "device": "NVIDIA H100 80GB HBM3",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "7cdbfb662068750cd5e178bf08e8d7dd1bf452291e9bf2c37801395626ac0352",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": true,
+   "vllm_meta": {
+    "device": "NVIDIA H100 80GB HBM3",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "bi": true,
+    "model": "/root/m_r1",
+    "secs": 116.0,
+    "load_s": 55.1,
+    "gen_tokens": 518939,
+    "tok_s": 4474.9
+   }
+  },
+  "l4": {
+   "gpu_csv": "NVIDIA L4, 595.112.07, 95.04.29.00.06, 8.9, 23034 MiB, 72.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA L4",
+     "compute_capability": "8.9",
+     "memory_gb": 23.7,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_89 (RTX 40 series, L4, L40S)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 1912.7,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 35335,
+     "prefill_s": 45.37424323474988,
+     "decode_s": 1851.4665510978084,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 558,
+     "page_MB": 7.34,
+     "pauses": 187,
+     "resumes": 187,
+     "rerun_tokens": 173196,
+     "peak_active": 32,
+     "peak_pages": 558,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 1899.9,
+     "board_J": 136524.4,
+     "tok_s": 287.4,
+     "J_per_tok": 0.25,
+     "device": "NVIDIA L4",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "e80db117cb7250832bd962c89d2be99f9f1fd1283f8f4c7cc1c46526189d41ae",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": false,
+   "vllm_meta": null
+  },
+  "l40s": {
+   "gpu_csv": "NVIDIA L40S, 595.112.07, 95.02.66.00.15, 8.9, 46068 MiB, 350.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA L40S",
+     "compute_capability": "8.9",
+     "memory_gb": 47.7,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_89 (RTX 40 series, L4, L40S)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 637.0,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 2.303911299444735,
+     "decode_s": 613.9089346984401,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 4224,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 619.9,
+     "board_J": 177200.9,
+     "tok_s": 881.0,
+     "J_per_tok": 0.3245,
+     "device": "NVIDIA L40S",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "91e48e4892f4c5053e05d41c951bb8f0cd0aa8cb4f68ae604e9063e3bedac46d",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": false,
+   "vllm_meta": null
+  },
+  "pro6000": {
+   "gpu_csv": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.112.07, 98.02.8D.00.01, 12.0, 97887 MiB, 600.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "compute_capability": "12.0",
+     "memory_gb": 102.0,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_120 (RTX 50 series, RTX PRO 6000 Blackwell)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 312.4,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 1.2588127695489675,
+     "decode_s": 300.20894111599773,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 4224,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 303.2,
+     "board_J": 103716.4,
+     "tok_s": 1801.4,
+     "J_per_tok": 0.1899,
+     "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "f9e3e4f2fc31efb895d5c07e6a773e42459b782133d052e24d51a5d8a76891df",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": false,
+   "vllm_meta": null
+  },
+  "rtx3090": {
+   "gpu_csv": "NVIDIA GeForce RTX 3090, 580.126.09, 94.02.42.80.20, 8.6, 24576 MiB, 350.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA GeForce RTX 3090",
+     "compute_capability": "8.6",
+     "memory_gb": 25.3,
+     "driver": "580.126.09",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_86 (RTX 30 series, RTX A6000, A40)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 590.2,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 31368,
+     "prefill_s": 8.694650853984058,
+     "decode_s": 574.707205968909,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 770,
+     "page_MB": 7.34,
+     "pauses": 61,
+     "resumes": 61,
+     "rerun_tokens": 59897,
+     "peak_active": 32,
+     "peak_pages": 770,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 585.3,
+     "board_J": 201805.0,
+     "tok_s": 933.0,
+     "J_per_tok": 0.3695,
+     "device": "NVIDIA GeForce RTX 3090",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "2132c4c8284a2dedddb8ab40dd7ae15985b728f984b0fce7a787009841fa5689",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": true,
+   "vllm_meta": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "bi": true,
+    "model": "/root/m_r1",
+    "secs": 578.0,
+    "load_s": 41.0,
+    "gen_tokens": 505928,
+    "tok_s": 875.4
+   }
+  },
+  "rtx4090": {
+   "gpu_csv": "NVIDIA GeForce RTX 4090, 595.112.07, 95.02.3C.40.B8, 8.9, 24564 MiB, 450.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA GeForce RTX 4090",
+     "compute_capability": "8.9",
+     "memory_gb": 25.3,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_89 (RTX 40 series, L4, L40S)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 553.8,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 31634,
+     "prefill_s": 6.168201055144891,
+     "decode_s": 518.9595025284216,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 746,
+     "page_MB": 7.34,
+     "pauses": 61,
+     "resumes": 61,
+     "rerun_tokens": 75593,
+     "peak_active": 32,
+     "peak_pages": 746,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 531.1,
+     "board_J": 141941.9,
+     "tok_s": 1028.3,
+     "J_per_tok": 0.2599,
+     "device": "NVIDIA GeForce RTX 4090",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "72636a93941d572ef0dce2bd797165a597a690daa5c5166cdcfdd37f37b1df11",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": false,
+   "vllm_meta": null
+  },
+  "rtx5090": {
+   "gpu_csv": "NVIDIA GeForce RTX 5090, 595.112.07, 98.02.2E.80.10, 12.0, 32607 MiB, 575.00 W",
+   "luxi_ran": true,
+   "luxi_tokens": 546114,
+   "luxi_suite": {
+    "device": {
+     "name": "NVIDIA GeForce RTX 5090",
+     "compute_capability": "12.0",
+     "memory_gb": 33.7,
+     "driver": "595.112.07",
+     "torch": "2.13.0+cu129",
+     "torch_cuda": "12.9",
+     "arch": "sm_120 (RTX 50 series, RTX PRO 6000 Blackwell)"
+    },
+    "records": "/root/h2h/luxi_full/records",
+    "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+    "wall_s": 326.0,
+    "weights_checksum_s": 0.0,
+    "run": {
+     "tokens": 546114,
+     "steps": 29551,
+     "prefill_s": 1.5544299061293714,
+     "decode_s": 287.31301850387536,
+     "rows_done": 136,
+     "jobs_done": 17,
+     "pages": 1877,
+     "page_MB": 7.34,
+     "pauses": 0,
+     "resumes": 0,
+     "rerun_tokens": 0,
+     "peak_active": 32,
+     "peak_pages": 1090,
+     "split": true,
+     "plane_pages": 64,
+     "plane_page_MB": 5.62,
+     "wall_s": 291.9,
+     "board_J": 129569.3,
+     "tok_s": 1870.9,
+     "J_per_tok": 0.2373,
+     "device": "NVIDIA GeForce RTX 5090",
+     "slots": 32,
+     "maxctx": 16823,
+     "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+     "engine_mode": "LX_V20=2",
+     "jobs": 17,
+     "build": {
+      "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+      "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+     },
+     "deck": "default",
+     "cmb3": "default",
+     "energy": "NVML board energy counter (GPU board only, not wall)"
+    },
+    "own_records_verify": true,
+    "signer_public_key": "35f60bcfe9fe4d0c7c0d3a47bb791dff5853cb0faafacc7c453f3b4d4dd73c69",
+    "vs_nov09_h100": {
+     "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+     "b": "/root/h2h/luxi_full/records",
+     "jobs": 17,
+     "jobs_outputs_identical": 17,
+     "answers": 136,
+     "answers_identical": 136,
+     "tokens_a": 546114,
+     "tokens_b": 546114,
+     "missing_in_b": [],
+     "engine_or_build_field_diffs": [
+      "build",
+      "build_sha256"
+     ],
+     "mismatches": [],
+     "all_outputs_identical": true
+    }
+   },
+   "vllm_ran": false,
+   "vllm_meta": null
+  }
+ },
+ "luxi_pairs": [
+  {
+   "a": "a100sxm",
+   "b": "a40",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "h100nvl",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "h100sxm",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "l4",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "l40s",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "pro6000",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "h100nvl",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "h100sxm",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "l4",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "l40s",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "pro6000",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "h100sxm",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "l4",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "l40s",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "pro6000",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100sxm",
+   "b": "l4",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100sxm",
+   "b": "l40s",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100sxm",
+   "b": "pro6000",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100sxm",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100sxm",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100sxm",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l4",
+   "b": "l40s",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l4",
+   "b": "pro6000",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l4",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l4",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l4",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l40s",
+   "b": "pro6000",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l40s",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l40s",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "l40s",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "pro6000",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "pro6000",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "pro6000",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "rtx3090",
+   "b": "rtx4090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "rtx3090",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "rtx4090",
+   "b": "rtx5090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  }
+ ],
+ "vllm_pairs": [
+  {
+   "a": "a100sxm",
+   "b": "a40",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a100sxm",
+   "b": "h100nvl",
+   "answers": 136,
+   "identical": 0,
+   "first_split_median": 56.0,
+   "first_split_min": 0
+  },
+  {
+   "a": "a100sxm",
+   "b": "h100sxm",
+   "answers": 136,
+   "identical": 0,
+   "first_split_median": 56.0,
+   "first_split_min": 0
+  },
+  {
+   "a": "a100sxm",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "a40",
+   "b": "h100nvl",
+   "answers": 136,
+   "identical": 0,
+   "first_split_median": 56.0,
+   "first_split_min": 0
+  },
+  {
+   "a": "a40",
+   "b": "h100sxm",
+   "answers": 136,
+   "identical": 0,
+   "first_split_median": 56.0,
+   "first_split_min": 0
+  },
+  {
+   "a": "a40",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "h100sxm",
+   "answers": 136,
+   "identical": 136,
+   "first_split_median": null,
+   "first_split_min": null
+  },
+  {
+   "a": "h100nvl",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 0,
+   "first_split_median": 56.0,
+   "first_split_min": 0
+  },
+  {
+   "a": "h100sxm",
+   "b": "rtx3090",
+   "answers": 136,
+   "identical": 0,
+   "first_split_median": 56.0,
+   "first_split_min": 0
+  }
+ ]
+}

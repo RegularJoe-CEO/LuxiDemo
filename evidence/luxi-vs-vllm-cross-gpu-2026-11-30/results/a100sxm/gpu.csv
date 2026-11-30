@@ -1,0 +1,2 @@
+name, driver_version, vbios_version, compute_cap, memory.total [MiB], power.limit [W]
+NVIDIA A100-SXM4-80GB, 595.112.07, 92.00.9E.00.16, 8.0, 81920 MiB, 400.00 W

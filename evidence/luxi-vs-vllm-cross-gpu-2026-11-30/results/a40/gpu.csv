@@ -1,0 +1,2 @@
+name, driver_version, vbios_version, compute_cap, memory.total [MiB], power.limit [W]
+NVIDIA A40, 595.112.07, 94.02.5C.00.03, 8.6, 46068 MiB, 300.00 W
