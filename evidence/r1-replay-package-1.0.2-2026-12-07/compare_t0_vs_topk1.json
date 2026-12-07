@@ -1,0 +1,14 @@
+{
+ "a": "/root/p_run_t0_a/records",
+ "b": "/root/p_run_k1/records",
+ "jobs": 8,
+ "jobs_outputs_identical": 8,
+ "answers": 8,
+ "answers_identical": 8,
+ "tokens_a": 2722,
+ "tokens_b": 2722,
+ "missing_in_b": [],
+ "engine_or_build_field_diffs": [],
+ "mismatches": [],
+ "all_outputs_identical": true
+}

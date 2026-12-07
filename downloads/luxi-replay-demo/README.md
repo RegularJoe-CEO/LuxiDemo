@@ -1,22 +1,22 @@
-# Luxi replay demo 1.0.1 (Linux x86_64): public download
+# Luxi replay demo 1.0.2 (Linux x86_64): public download
 
 A closed-binary build of the Luxi exact inference engine (Attention Transformer v2, engine v27 final, frozen on
 November 9, 2026) running DeepSeek-R1-Distill-Qwen-7B in the publisher's INT8 (W8A8) quantization. You can run a short
 frozen replay on an NVIDIA GPU or on a CPU and check it against the signed November 9 H100 NVL record, check signed
-records offline, compare records made on different machines, and (on a GPU) rerun the full 136-answer suite against the
-signed November 9 H100 NVL records.
+records offline, compare records made on different machines, (on a GPU) rerun the full 136-answer suite against the
+signed November 9 H100 NVL records, and (new in 1.0.2) run your own prompts on this model, including temperature 0.
 
 It is a reproducibility demo, not a chat app, an API server or a speed benchmark. The engine source is private and is
-not in this package. To test the engine on your own workload, use the private evaluation route below.
+not in this package. To test the engine on another model or workload, use the private evaluation route below.
 
 ## Download
 
 | File | Bytes | sha256 |
 |---|---|---|
-| [`luxi-replay-demo-1.0.1-linux-x86_64.tar.gz`](luxi-replay-demo-1.0.1-linux-x86_64.tar.gz) | 25,476,758 | `c2114aa7bd6c47822bdf94de2f7d77f1aa773a32dcc3268072cfb979c2e5c8b3` |
-| [`luxi-replay-demo-1.0.1-linux-x86_64.tar.gz.sha256`](luxi-replay-demo-1.0.1-linux-x86_64.tar.gz.sha256) | | checksum file for the line above |
+| [`luxi-replay-demo-1.0.2-linux-x86_64.tar.gz`](luxi-replay-demo-1.0.2-linux-x86_64.tar.gz) | 25,587,543 | `e565986948504bbab456e794e17b30748cac0d5141dacdebe37640e47ec8401a` |
+| [`luxi-replay-demo-1.0.2-linux-x86_64.tar.gz.sha256`](luxi-replay-demo-1.0.2-linux-x86_64.tar.gz.sha256) | | checksum file for the line above |
 
-Pinned direct link (repository commit `88ebbe6`, the commit that added this tarball): https://github.com/RegularJoe-CEO/LuxiDemo/raw/88ebbe60311070f292cb81ba07a7132242ca694a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.1-linux-x86_64.tar.gz
+Pinned direct link (repository commit `ab2ed96`, the commit that added this tarball): https://github.com/RegularJoe-CEO/LuxiDemo/raw/ab2ed96ae655991ba69ff080e5ffad0db5d6400a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.2-linux-x86_64.tar.gz
 
 License and access: proprietary closed binary, free to download and use for evaluation; no open-source license on the
 engine. Terms: [`LICENSE.txt`](LICENSE.txt). Third-party components: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
@@ -25,7 +25,7 @@ Both files are also inside the tarball.
 Model weights are not in the package. `./luxi fetch-model` downloads them from Hugging Face (8.7 GB, MIT license) and
 checks every file by sha256.
 
-The previous release, 1.0.0, stays available below ("Previous release"). 1.0.1 ships the same engine files.
+Previous releases 1.0.1 and 1.0.0 stay available below ("Previous releases"). 1.0.2 ships the same engine files.
 
 ## Requirements
 
@@ -41,20 +41,18 @@ The previous release, 1.0.0, stays available below ("Previous release"). 1.0.1 s
 
 ```bash
 # download and check
-curl -LO https://github.com/RegularJoe-CEO/LuxiDemo/raw/88ebbe60311070f292cb81ba07a7132242ca694a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.1-linux-x86_64.tar.gz
-echo "c2114aa7bd6c47822bdf94de2f7d77f1aa773a32dcc3268072cfb979c2e5c8b3  luxi-replay-demo-1.0.1-linux-x86_64.tar.gz" | sha256sum -c
+curl -LO https://github.com/RegularJoe-CEO/LuxiDemo/raw/ab2ed96ae655991ba69ff080e5ffad0db5d6400a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.2-linux-x86_64.tar.gz
+echo "e565986948504bbab456e794e17b30748cac0d5141dacdebe37640e47ec8401a  luxi-replay-demo-1.0.2-linux-x86_64.tar.gz" | sha256sum -c
 
 # install
-tar xzf luxi-replay-demo-1.0.1-linux-x86_64.tar.gz
-cd luxi-replay-demo-1.0.1-linux-x86_64
+tar xzf luxi-replay-demo-1.0.2-linux-x86_64.tar.gz
+cd luxi-replay-demo-1.0.2-linux-x86_64
 sha256sum -c SHA256SUMS          # every shipped file
 ./install.sh --gpu               # or: ./install.sh --cpu
 ./luxi fetch-model               # 8.7 GB once; every file checked by sha256
 
 # 1. inspect: build identity, model checksums, device, fixtures
 ./luxi inspect --device gpu --check-weights      # or --device cpu
-#    inspect also prints fixtures.tiny.nov09_reference.note, carried over unchanged from 1.0.0. Its sentence
-#    "Only the first 16 hex digits ... were recovered" is out of date; see "Known issue in 1.0.1" below.
 
 # 2. short frozen replay (63-token prompt, 32 sampled tokens)
 ./luxi demo --device gpu
@@ -89,7 +87,24 @@ sha256sum -c SHA256SUMS          # every shipped file
 
 # 5. full GPU suite: 136 answers vs the signed November 9 H100 NVL records (5 to 14 minutes on the GPUs tested)
 ./luxi full-suite --device gpu
+
+# 6. your own prompts (GPU): prompts.jsonl has one {"prompt": "..."} per line (optional "item_id" or "id")
+./luxi make-jobs --prompts prompts.jsonl --temperature 0 --max-new 1024 --seed 2026 --out my_jobs
+./luxi run --device gpu --jobs "my_jobs/*.json" --out my_run
+#    RESULT: N outputs from N/N jobs; ended at EOS ..., at the max_new cap ...; all records verify: True
+#    my_run/run_result.json has each output's text, token count and how it ended (EOS or the max_new cap)
+./luxi compare-dirs RECORDS_FROM_ANOTHER_MACHINE my_run/records
 ```
+
+## Temperature 0 (new in 1.0.2)
+
+Temperature 0 means greedy decoding: the most likely token at every step, as in vLLM and llama.cpp. The frozen v27
+engine's sampler divides by the temperature and has no special case for 0, so a job with temperature 0 handed straight
+to the engine stops with a CUDA assertion ("index out of bounds") in the sampler. In 1.0.2, `make-jobs` and `run` accept
+temperature 0 and pass it to the engine as `top_k 1` with temperature 1.0: only the top token is kept at each step, so
+temperature and top_p have no effect. The engine files are unchanged. Each record keeps both: `job.sampling` holds the
+settings the engine ran, which are in the signed receipt and checked by `verify`, and `job.sampling_requested` holds
+the request as written (temperature 0), kept for reading and not part of the signed receipt.
 
 Exit codes: `0` pass; `1` outputs differ or a record is rejected; `2` usage or input error (for example `full-suite
 --device cpu`, or a file that is not a signed record); `3` the requested device cannot run (never a silent CPU
@@ -99,6 +114,23 @@ Check the benchmark public key before trusting it: `reference/keys/luxi_benchmar
 `42bb6bccd2bc7d0570b44d5e068971707a704a26e8cb0294b9df12f23fdfe418`, the copy in
 [`evidence/r1-distill-7b-gpu-swap-2026-11-09/reference/`](../../evidence/r1-distill-7b-gpu-swap-2026-11-09/reference/).
 Each installation signs its own records with its own new key; the benchmark private key is not distributed.
+
+## What 1.0.2 was tested on (December 7, 2026)
+
+Clean install from the tarball on one RunPod RTX 3090 pod (driver 595.112.07). Raw outputs:
+[`evidence/r1-replay-package-1.0.2-2026-12-07/`](../../evidence/r1-replay-package-1.0.2-2026-12-07/).
+
+| Test | Result |
+|---|---|
+| 32-token replay, GPU | identical to the signed Nov 9 H100 NVL record |
+| Full suite, GPU | 136/136 answers and 546,114 tokens identical to the signed Nov 9 H100 NVL records; 615.4 s at 32 slots |
+| 8 prompts at temperature 0 (`make-jobs` + `run`), twice | all ended at EOS; both runs identical; all records verify |
+| Same 8 prompts written by hand as `top_k 1` | identical to the temperature-0 runs |
+| A temperature-0 job handed straight to the engine | stops with the sampler's CUDA assertion, the failure 1.0.2 removes |
+
+The full suite ran on the first build of 1.0.2; the final package differs from it only in documentation text and two
+help/comment strings. Only the RTX 3090 was run with 1.0.2. The engine files are the ones tested on the machines in
+the next section.
 
 ## What this build was tested on (November 10, 2026)
 
@@ -125,15 +157,14 @@ What the cross-machine claim for this build covers: the 32-token replay produced
 fingerprints as the signed November 9 H100 NVL short record on the three GPU types and the three CPUs listed; the full
 136-answer suite matched the 17 signed November 9 H100 NVL records on the three GPU types listed. Other GPU types listed
 under Requirements are compiled for but were not run with this build. The CPU path covers the short replay only; no CPU
-full-suite result is claimed. Full-suite timings are single runs; the A6000 run used 0.362 GPU-board joules per output
-token, the RTX 5090 0.230 and the A40 0.424 (NVML board energy, not wall power).
+full-suite result is claimed. Full-suite timings are single runs.
 
 ## Identity
 
 | Item | Value |
 |---|---|
-| Package | `luxi-replay-demo-1.0.1-linux-x86_64.tar.gz`, sha256 `c2114aa7bd6c47822bdf94de2f7d77f1aa773a32dcc3268072cfb979c2e5c8b3` |
-| Shipped binaries (`build_sha256`, signed into every record) | `9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694`, the same as 1.0.0 |
+| Package | `luxi-replay-demo-1.0.2-linux-x86_64.tar.gz`, sha256 `e565986948504bbab456e794e17b30748cac0d5141dacdebe37640e47ec8401a` |
+| Shipped binaries (`build_sha256`, signed into every record) | `9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694`, the same as 1.0.0 and 1.0.1 |
 | Build label signed into every record | `luxi-replay-demo-1.0.0 gpu-gemm=cublas`, the same as 1.0.0, because it comes from the unchanged engine files |
 | Engine source compiled (`engine_source_sha256`, not shipped) | `795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36` (v27 final, the same value as every November 9 record) |
 | Model | `RedHatAI/DeepSeek-R1-Distill-Qwen-7B-quantized.w8a8`, revision `925259de674c80799e9455bfcd2bf50f999022cb` (MIT) |
@@ -144,6 +175,19 @@ token, the RTX 5090 0.230 and the A40 0.424 (NVML board energy, not wall power).
 This is a new build identity, compiled from the same v27 source. Its GPU matrix-multiply library differs from the one
 used on November 9; the model, quantization, sampler and reference outputs are unchanged. It does not inherit the
 November 9 nine-GPU result: its own tested machines are the ones in the table above.
+
+## Changes in 1.0.2
+
+1.0.2 changes the wrapper and the documentation; the engine files did not change. Every shipped file with its sha256 in
+both releases: [`CHANGES_FROM_1.0.1.txt`](../../evidence/r1-replay-package-1.0.2-2026-12-07/CHANGES_FROM_1.0.1.txt)
+(56 identical, including all 11 engine files, the fixtures, the reference records and the public key; 4 changed:
+`cli/luxi_cli.py`, `README.md`, `BUILD_INFO.json`, `LICENSE.txt` (version line); 0 added).
+
+- New `make-jobs` (prompts to job files, using the model's chat template and the pinned tokenizer) and `run` (your
+  own job files on the GPU path, one signed record per job, all verified) commands.
+- Temperature 0 is accepted and runs as greedy decoding (see "Temperature 0").
+- `inspect` no longer prints the out-of-date note described in "Known issue in 1.0.1"; it names the full signed
+  November 9 record the demo checks.
 
 ## Changes in 1.0.1
 
@@ -170,7 +214,20 @@ unchanged in `reference/nov09_h100_nvl_signed/short_replay/bundle_tiny_h100.json
 against all of it. No check reads the note. Changing it would change a shipped file, so 1.0.1 stays exactly as
 published and tested (sha256 `c2114aa7…`). This section was added on November 10, 2026, after the release.
 
-## Previous release: 1.0.0
+## Previous releases
+
+### 1.0.1
+
+| File | Bytes | sha256 |
+|---|---|---|
+| [`luxi-replay-demo-1.0.1-linux-x86_64.tar.gz`](luxi-replay-demo-1.0.1-linux-x86_64.tar.gz) | 25,476,758 | `c2114aa7bd6c47822bdf94de2f7d77f1aa773a32dcc3268072cfb979c2e5c8b3` |
+| [`luxi-replay-demo-1.0.1-linux-x86_64.tar.gz.sha256`](luxi-replay-demo-1.0.1-linux-x86_64.tar.gz.sha256) | | checksum file |
+
+Pinned direct link (commit `88ebbe6`): https://github.com/RegularJoe-CEO/LuxiDemo/raw/88ebbe60311070f292cb81ba07a7132242ca694a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.1-linux-x86_64.tar.gz
+
+Same engine files and the same outputs as 1.0.2, without `make-jobs`, `run` or temperature 0 handling.
+
+### 1.0.0
 
 | File | Bytes | sha256 |
 |---|---|---|

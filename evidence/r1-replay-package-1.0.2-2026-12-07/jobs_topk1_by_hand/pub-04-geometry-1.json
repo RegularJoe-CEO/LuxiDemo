@@ -1,0 +1,53 @@
+{
+ "job_id": "pub-04-geometry-1",
+ "sampling": {
+  "temperature": "1.0",
+  "top_k": 1,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>What is the area of a circle with radius 4? Leave the answer in terms of pi.<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      3838,
+      374,
+      279,
+      3082,
+      315,
+      264,
+      12671,
+      448,
+      10578,
+      220,
+      19,
+      30,
+      25193,
+      279,
+      4226,
+      304,
+      3793,
+      315,
+      8938,
+      13,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 32374fad8a8024631f5c15354423f4b5772a0401167e109878e65c2422151944"
+}

@@ -1,0 +1,8 @@
+{"id": "arith-1", "prompt": "What is 17 multiplied by 23? Give only the number."}
+{"id": "arith-2", "prompt": "A train travels 150 km in 2.5 hours. What is its average speed in km/h?"}
+{"id": "prime-1", "prompt": "Is 221 a prime number? Answer yes or no, then explain in one sentence."}
+{"id": "algebra-1", "prompt": "Solve for x: 3x + 7 = 31."}
+{"id": "geometry-1", "prompt": "What is the area of a circle with radius 4? Leave the answer in terms of pi."}
+{"id": "seq-1", "prompt": "What is the next number in the sequence 2, 6, 12, 20, 30?"}
+{"id": "fraction-1", "prompt": "Simplify the fraction 84/126."}
+{"id": "word-1", "prompt": "Name the capital of Australia in one word."}
