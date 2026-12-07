@@ -1,0 +1,2 @@
+name, driver_version, vbios_version, compute_cap, memory.total [MiB], power.limit [W]
+NVIDIA GeForce RTX 5090, 595.112.07, 98.02.2E.80.10, 12.0, 32607 MiB, 575.00 W

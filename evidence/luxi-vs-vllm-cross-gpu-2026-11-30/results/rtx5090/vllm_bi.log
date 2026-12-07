@@ -1,0 +1,331 @@
+W1130 16:59:20.164000 950 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 16:59:20.166000 950 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 16:59:20.166000 950 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/root/vv/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+(MainProcess pid=950) INFO 11-30 16:59:37 [startup.py:96] non-default args: {'max_model_len': 16823, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': '/root/m_r1'}
+(MainProcess pid=950) WARNING 11-30 16:59:48 [flashinfer.py:107] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=950) INFO 11-30 16:59:48 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=950) INFO 11-30 16:59:48 [model.py:2214] Using max model len 16823
+(MainProcess pid=950) INFO 11-30 16:59:51 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=950) INFO 11-30 16:59:51 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=950) INFO 11-30 16:59:54 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=1342) INFO 11-30 16:59:54 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/root/m_r1', speculative_config=None, tokenizer='/root/m_r1', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16823, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/root/m_r1, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+[W1130 16:59:54.424615006 Context.cpp:629] Warning: torch.backends.cuda.preferred_blas_library is an experimental feature. If you see any error or unexpected behavior when this flag is set please file an issue on GitHub. (function operator())
+(EngineCore pid=1342) INFO 11-30 16:59:54 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_a4093a9ecdab49649bd4590fd32d193a backend=nccl
+(EngineCore pid=1342) INFO 11-30 16:59:54 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1342) INFO 11-30 16:59:55 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=1342) INFO 11-30 16:59:56 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=1342) INFO 11-30 16:59:56 [__init__.py:872] Selected CutlassInt8ScaledMMLinearKernel for CompressedTensorsW8A8Int8
+(EngineCore pid=1342) INFO 11-30 16:59:59 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1342) INFO 11-30 16:59:59 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=1342) INFO 11-30 16:59:59 [base_loader.py:95] Initializing model took 3.562423 seconds
+(EngineCore pid=1342) INFO 11-30 16:59:59 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 8.11 GiB. Available RAM: 81.23 GiB.
+(EngineCore pid=1342) INFO 11-30 16:59:59 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.89it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.72it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.74it/s]
+
+(EngineCore pid=1342) INFO 11-30 17:00:01 [default_loader.py:543] Loading weights took 1.27 seconds
+(EngineCore pid=1342) INFO 11-30 17:00:03 [model_runner.py:441] Model loading took 8.2 GiB memory and 7.241924 seconds
+(EngineCore pid=1342) WARNING 11-30 17:00:03 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: FlashInfer kernels are disabled; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=1342) INFO 11-30 17:00:03 [torch_utils.py:301] Reducing Torch threads from 12 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=1342) INFO 11-30 17:00:03 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=1342) INFO 11-30 17:00:03 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=1342) INFO 11-30 17:00:13 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/dcb5740459/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=1342) INFO 11-30 17:00:13 [backends.py:1167] [backbone] Dynamo bytecode transform time: 9.91 s
+(EngineCore pid=1342) INFO 11-30 17:00:17 [backends.py:405] [backbone] Cache the graph of compile range (1, 8192) for later use
+(EngineCore pid=1342) INFO 11-30 17:00:21 [backends.py:421] [backbone] Compiling a graph for compile range (1, 8192) takes 7.75 s
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757] EngineCore failed to start.
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757] Traceback (most recent call last):
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1728, in run_engine_core
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1399, in __init__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     super().__init__(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 177, in __init__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 338, in _initialize_kv_caches
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 194, in determine_available_memory
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self.collective_rpc("determine_available_memory")
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 732, in determine_available_memory
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 1086, in profile_run
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     hidden_states, sample_hidden_states = self._dummy_run(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]                                           ^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/eplb_utils.py", line 57, in wrapper
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     result = fn(self, *args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 966, in _dummy_run
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     self.execute_model(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 2164, in execute_model
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     model_output = self.model(**model_inputs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self._call_impl(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return forward_call(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 504, in forward
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     hidden_states = self.model(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]                     ^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 721, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     output = TorchCompileWithNoGuardsWrapper.__call__(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 204, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self._call_with_optional_nvtx_range(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 86, in _call_with_optional_nvtx_range
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return callable_fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     result = fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]              ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 399, in forward
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     def forward(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/compilation/caching.py", line 250, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self.optimized_call(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "<string>", line 145, in execution_fn
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/compilation/cuda_graph.py", line 255, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self.runnable(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/vllm/compilation/piecewise_backend.py", line 379, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return range_entry.runnable(*args)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 140, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self._compiled_fn(*args)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return compiled_fn(full_args)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     result = _codegen_runtime_wrapper(
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2594, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self.compiled_fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 828, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self.current_callable(inputs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/tmp/torchinductor_root/cg/ccgy3tctarzwpkfjxolyjmvwxi6mum4d3wkz7dim5ayojkjqlvex.py", line 740, in call
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     torch.ops._C.cutlass_scaled_mm.default(buf8, buf0, arg4_1, buf3, arg5_1, arg6_1)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self._op(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return disable_fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return fn(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 477, in __torch_dispatch__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     res = func(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]           ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]   File "/root/vv/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]     return self._op(*args, **kwargs)
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1342) ERROR 11-30 17:00:23 [core.py:1757] RuntimeError: dispatch_scaled_mm, /workspace/csrc/quantization/w8a8/cutlass/c3x/scaled_mm_helper.hpp:34, Int8 not supported on SM120. Use FP8 quantization instead, or run on older arch (SM < 100).
+Process EngineCore:
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1761, in run_engine_core
+    raise e
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1728, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1399, in __init__
+    super().__init__(
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 177, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 338, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 194, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 732, in determine_available_memory
+    self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+  File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 1086, in profile_run
+    hidden_states, sample_hidden_states = self._dummy_run(
+                                          ^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/eplb_utils.py", line 57, in wrapper
+    result = fn(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 966, in _dummy_run
+    self.execute_model(
+  File "/root/vv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 2164, in execute_model
+    model_output = self.model(**model_inputs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 504, in forward
+    hidden_states = self.model(
+                    ^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 721, in __call__
+    output = TorchCompileWithNoGuardsWrapper.__call__(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 204, in __call__
+    return self._call_with_optional_nvtx_range(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/compilation/wrapper.py", line 86, in _call_with_optional_nvtx_range
+    return callable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/model_executor/models/qwen2.py", line 399, in forward
+    def forward(
+  File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/compilation/caching.py", line 250, in __call__
+    return self.optimized_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 145, in execution_fn
+  File "/root/vv/lib/python3.12/site-packages/vllm/compilation/cuda_graph.py", line 255, in __call__
+    return self.runnable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/compilation/piecewise_backend.py", line 379, in __call__
+    return range_entry.runnable(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 140, in __call__
+    return self._compiled_fn(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1289, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1189, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/codegen.py:codegen(runtime_wrapper_orchestration)", line 8, in _runtime_wrapper
+  File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2594, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 828, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/cg/ccgy3tctarzwpkfjxolyjmvwxi6mum4d3wkz7dim5ayojkjqlvex.py", line 740, in call
+    torch.ops._C.cutlass_scaled_mm.default(buf8, buf0, arg4_1, buf3, arg5_1, arg6_1)
+  File "/root/vv/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 477, in __torch_dispatch__
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: dispatch_scaled_mm, /workspace/csrc/quantization/w8a8/cutlass/c3x/scaled_mm_helper.hpp:34, Int8 not supported on SM120. Use FP8 quantization instead, or run on older arch (SM < 100).
+(MainProcess pid=950) INFO 11-30 17:00:23 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/root/h2h/vllm_p17.py", line 45, in <module>
+    main()
+  File "/root/h2h/vllm_p17.py", line 31, in main
+    llm = LLM(model=a.model, enable_prefix_caching=False, seed=0, max_model_len=a.maxlen, gpu_memory_utilization=a.gpu_mem)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 352, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+    return cls(
+           ^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 142, in make_client
+    return SyncMPClient(
+           ^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 996, in __init__
+    super().__init__(
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 729, in __init__
+    with launch_core_engines(
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines
+    wait_for_engine_startup(
+  File "/root/vv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1477, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

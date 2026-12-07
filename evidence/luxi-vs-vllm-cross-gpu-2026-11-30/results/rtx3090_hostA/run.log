@@ -1,0 +1,11 @@
+START rtx3090 2026-11-30T16:52:21Z
+LUXI_INSTALL rc=0 2026-11-30T16:55:15Z
+LUXI_FETCH rc=0 2026-11-30T17:01:02Z
+LUXI_INSPECT rc=0 2026-11-30T17:01:04Z
+LUXI_FULL rc=0 2026-11-30T17:11:16Z
+Terminated
+VLLM_INSTALL File "<string>", line 1, in <module> ModuleNotFoundError: No module named 'torch' 2026-11-30T17:37:44Z
+VLLM_BI rc=1 2026-11-30T17:37:44Z
+Using Python 3.12.16 environment at: /root/vv
+END 2026-11-30T17:37:44Z
+RETRY_VLLM_INSTALL 2026-11-30T17:38:17Z (first install hung 45 min with no progress; killed)

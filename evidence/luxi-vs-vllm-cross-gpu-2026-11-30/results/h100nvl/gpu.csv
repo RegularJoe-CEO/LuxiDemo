@@ -1,0 +1,2 @@
+name, driver_version, vbios_version, compute_cap, memory.total [MiB], power.limit [W]
+NVIDIA H100 NVL, 595.112.07, 96.00.74.00.11, 9.0, 95830 MiB, 310.00 W

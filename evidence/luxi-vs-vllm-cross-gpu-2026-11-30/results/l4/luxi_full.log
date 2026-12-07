@@ -1,0 +1,104 @@
+created this installation's own signing key: /root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/.luxi_state/demo_signing_key.hex (private, never shipped)
+full suite: 17 problems x 8 samples = 136 answers, up to 16,384 tokens each, on NVIDIA L4 (32 slots, reserve 19.0 GB). Records: /root/h2h/luxi_full/records
+17 jobs to run (0 already done)
+start 2026-11-30T16:55:06Z device NVIDIA L4 slots 32 maxctx 16823 rows 136 engine 795c71736e22e2f6 LX_V20=2 pages 558 (7.34 MB each)
+  t=     30s rows 0/136 jobs 0/17 active 32 tokens 20128 tok/s 671 J 2150 pages 208/558 pauses 0
+  t=     60s rows 0/136 jobs 0/17 active 32 tokens 38752 tok/s 646 J 4314 pages 352/558 pauses 0
+  t=     90s rows 0/136 jobs 0/17 active 32 tokens 55808 tok/s 620 J 6468 pages 480/558 pauses 0
+  t=    120s rows 0/136 jobs 0/17 active 29 tokens 71453 tok/s 595 J 8630 pages 551/558 pauses 3
+  t=    150s rows 1/136 jobs 0/17 active 24 tokens 84757 tok/s 565 J 10785 pages 552/558 pauses 7
+  t=    180s rows 4/136 jobs 0/17 active 21 tokens 95519 tok/s 530 J 12940 pages 556/558 pauses 9
+  t=    210s rows 8/136 jobs 0/17 active 18 tokens 104876 tok/s 499 J 15103 pages 540/558 pauses 11
+  t=    240s rows 12/136 jobs 0/17 active 17 tokens 113384 tok/s 472 J 17258 pages 547/558 pauses 12
+  t=    270s rows 18/136 jobs 1/17 active 32 tokens 123985 tok/s 459 J 19420 pages 495/558 pauses 20
+  t=    300s rows 21/136 jobs 1/17 active 32 tokens 140116 tok/s 467 J 21573 pages 521/558 pauses 20
+  t=    330s rows 24/136 jobs 1/17 active 31 tokens 155702 tok/s 471 J 23735 pages 557/558 pauses 24
+  t=    360s rows 24/136 jobs 1/17 active 20 tokens 167775 tok/s 466 J 25891 pages 551/558 pauses 35
+  t=    390s rows 28/136 jobs 2/17 active 19 tokens 177545 tok/s 455 J 28045 pages 544/558 pauses 39
+  t=    420s rows 32/136 jobs 2/17 active 18 tokens 187509 tok/s 446 J 30201 pages 549/558 pauses 42
+  t=    450s rows 38/136 jobs 2/17 active 32 tokens 198266 tok/s 440 J 32363 pages 555/558 pauses 47
+  t=    480s rows 41/136 jobs 2/17 active 20 tokens 208620 tok/s 434 J 34518 pages 555/558 pauses 64
+  t=    510s rows 43/136 jobs 2/17 active 16 tokens 217880 tok/s 427 J 36673 pages 551/558 pauses 76
+  t=    540s rows 46/136 jobs 3/17 active 16 tokens 225252 tok/s 417 J 38836 pages 558/558 pauses 79
+  t=    571s rows 48/136 jobs 4/17 active 11 tokens 232533 tok/s 408 J 40992 pages 550/558 pauses 85
+  t=    601s rows 50/136 jobs 4/17 active 26 tokens 242320 tok/s 403 J 43154 pages 558/558 pauses 101
+  t=    631s rows 51/136 jobs 4/17 active 18 tokens 254249 tok/s 403 J 45309 pages 555/558 pauses 119
+  t=    661s rows 51/136 jobs 4/17 active 12 tokens 261949 tok/s 397 J 47465 pages 553/558 pauses 125
+  t=    691s rows 51/136 jobs 4/17 active 9 tokens 267609 tok/s 388 J 49622 pages 542/558 pauses 128
+  t=    721s rows 52/136 jobs 4/17 active 8 tokens 272086 tok/s 378 J 51785 pages 545/558 pauses 129
+  t=    751s rows 52/136 jobs 4/17 active 7 tokens 276141 tok/s 368 J 53941 pages 546/558 pauses 130
+  t=    781s rows 55/136 jobs 5/17 active 9 tokens 279762 tok/s 358 J 56103 pages 545/558 pauses 130
+  t=    813s rows 56/136 jobs 5/17 active 17 tokens 284130 tok/s 349 J 58438 pages 547/558 pauses 132
+  t=    843s rows 58/136 jobs 5/17 active 32 tokens 295968 tok/s 351 J 60593 pages 534/558 pauses 139
+  t=    873s rows 59/136 jobs 5/17 active 25 tokens 308500 tok/s 353 J 62748 pages 557/558 pauses 152
+  t=    903s rows 62/136 jobs 6/17 active 32 tokens 319759 tok/s 354 J 64908 pages 505/558 pauses 160
+  t=    933s rows 64/136 jobs 6/17 active 21 tokens 333982 tok/s 358 J 67063 pages 544/558 pauses 170
+  t=    963s rows 65/136 jobs 6/17 active 17 tokens 343756 tok/s 357 J 69218 pages 546/558 pauses 175
+  t=    993s rows 71/136 jobs 8/17 active 32 tokens 357546 tok/s 360 J 71376 pages 510/558 pauses 175
+  t=   1023s rows 74/136 jobs 8/17 active 28 tokens 373070 tok/s 365 J 73530 pages 555/558 pauses 182
+  t=   1053s rows 81/136 jobs 8/17 active 32 tokens 388002 tok/s 368 J 75684 pages 493/558 pauses 185
+  t=   1083s rows 90/136 jobs 9/17 active 32 tokens 404427 tok/s 373 J 77845 pages 438/558 pauses 185
+  t=   1113s rows 94/136 jobs 9/17 active 32 tokens 420879 tok/s 378 J 79999 pages 478/558 pauses 185
+  t=   1143s rows 109/136 jobs 10/17 active 27 tokens 437192 tok/s 382 J 82159 pages 315/558 pauses 185
+  t=   1174s rows 116/136 jobs 11/17 active 20 tokens 450738 tok/s 384 J 84314 pages 284/558 pauses 185
+  t=   1204s rows 121/136 jobs 13/17 active 15 tokens 462086 tok/s 384 J 86476 pages 274/558 pauses 185
+  t=   1234s rows 124/136 jobs 13/17 active 12 tokens 470385 tok/s 381 J 88632 pages 286/558 pauses 185
+  t=   1264s rows 126/136 jobs 14/17 active 10 tokens 477319 tok/s 378 J 90788 pages 294/558 pauses 185
+  t=   1294s rows 126/136 jobs 14/17 active 10 tokens 483629 tok/s 374 J 92944 pages 344/558 pauses 185
+  t=   1324s rows 126/136 jobs 14/17 active 10 tokens 489729 tok/s 370 J 95106 pages 393/558 pauses 185
+  t=   1354s rows 126/136 jobs 14/17 active 10 tokens 495639 tok/s 366 J 97262 pages 438/558 pauses 185
+  t=   1384s rows 126/136 jobs 14/17 active 10 tokens 501379 tok/s 362 J 99425 pages 483/558 pauses 185
+  t=   1414s rows 126/136 jobs 14/17 active 10 tokens 506949 tok/s 359 J 101581 pages 526/558 pauses 185
+  t=   1444s rows 126/136 jobs 14/17 active 9 tokens 512303 tok/s 355 J 103744 pages 519/558 pauses 186
+  t=   1474s rows 127/136 jobs 14/17 active 9 tokens 516821 tok/s 351 J 105899 pages 553/558 pauses 186
+  t=   1504s rows 127/136 jobs 14/17 active 8 tokens 521331 tok/s 347 J 108062 pages 536/558 pauses 187
+  t=   1534s rows 128/136 jobs 15/17 active 8 tokens 525307 tok/s 342 J 110217 pages 515/558 pauses 187
+  t=   1564s rows 129/136 jobs 15/17 active 7 tokens 529454 tok/s 339 J 112373 pages 483/558 pauses 187
+  t=   1594s rows 131/136 jobs 16/17 active 5 tokens 533084 tok/s 334 J 114535 pages 352/558 pauses 187
+  t=   1624s rows 133/136 jobs 16/17 active 3 tokens 535583 tok/s 330 J 116691 pages 233/558 pauses 187
+  t=   1654s rows 133/136 jobs 16/17 active 3 tokens 537611 tok/s 325 J 118847 pages 249/558 pauses 187
+  t=   1684s rows 133/136 jobs 16/17 active 3 tokens 539615 tok/s 320 J 121010 pages 264/558 pauses 187
+  t=   1714s rows 134/136 jobs 16/17 active 2 tokens 541163 tok/s 316 J 123166 pages 187/558 pauses 187
+  t=   1744s rows 135/136 jobs 16/17 active 1 tokens 542249 tok/s 311 J 125322 pages 99/558 pauses 187
+  t=   1774s rows 135/136 jobs 16/17 active 1 tokens 543001 tok/s 306 J 127478 pages 105/558 pauses 187
+  t=   1804s rows 135/136 jobs 16/17 active 1 tokens 543750 tok/s 301 J 129641 pages 111/558 pauses 187
+  t=   1834s rows 135/136 jobs 16/17 active 1 tokens 544496 tok/s 297 J 131797 pages 117/558 pauses 187
+  t=   1864s rows 135/136 jobs 16/17 active 1 tokens 545238 tok/s 292 J 133953 pages 123/558 pauses 187
+  t=   1894s rows 135/136 jobs 16/17 active 1 tokens 545976 tok/s 288 J 136117 pages 128/558 pauses 187
+DONE {"tokens": 546114, "steps": 35335, "prefill_s": 45.374, "decode_s": 1851.467, "rows_done": 136, "jobs_done": 17, "pages": 558, "page_MB": 7.34, "pauses": 187, "resumes": 187, "rerun_tokens": 173196, "peak_active": 32, "peak_pages": 558, "split": true, "plane_pages": 64, "plane_page_MB": 5.62, "wall_s": 1899.9, "board_J": 136524.4, "tok_s": 287.4, "J_per_tok": 0.25, "device": "NVIDIA L4", "slots": 32, "maxctx": 16823, "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36", "engine_mode": "LX_V20=2", "jobs": 17, "build": {"build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694", "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"}, "deck": "default", "cmb3": "default", "energy": "NVML board energy counter (GPU board only, not wall)"}
+{
+ "device": {
+  "name": "NVIDIA L4",
+  "compute_capability": "8.9",
+  "memory_gb": 23.7,
+  "driver": "595.112.07",
+  "torch": "2.13.0+cu129",
+  "torch_cuda": "12.9",
+  "arch": "sm_89 (RTX 40 series, L4, L40S)"
+ },
+ "records": "/root/h2h/luxi_full/records",
+ "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+ "wall_s": 1912.7,
+ "weights_checksum_s": 0.0,
+ "own_records_verify": true,
+ "signer_public_key": "e80db117cb7250832bd962c89d2be99f9f1fd1283f8f4c7cc1c46526189d41ae",
+ "vs_nov09_h100": {
+  "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+  "b": "/root/h2h/luxi_full/records",
+  "jobs": 17,
+  "jobs_outputs_identical": 17,
+  "answers": 136,
+  "answers_identical": 136,
+  "tokens_a": 546114,
+  "tokens_b": 546114,
+  "missing_in_b": [],
+  "engine_or_build_field_diffs": [
+   "build",
+   "build_sha256"
+  ],
+  "mismatches": [],
+  "all_outputs_identical": true
+ }
+}
+
+RESULT: 136/136 answers and 546,114 tokens identical to the signed Nov 9 H100 NVL records

@@ -1,0 +1,10 @@
+Using Python 3.12.16 environment at: /root/vv
+Resolved 200 packages in 5.10s
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading nvidia-cudnn-cu13 (527.5MiB)
+Downloading nvidia-cusparse (143.9MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading nvidia-cusolver (216.9MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading vllm (228.0MiB)
+Downloading nvidia-cublas (386.1MiB)

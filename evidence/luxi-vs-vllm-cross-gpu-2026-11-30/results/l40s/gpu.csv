@@ -1,0 +1,2 @@
+name, driver_version, vbios_version, compute_cap, memory.total [MiB], power.limit [W]
+NVIDIA L40S, 595.112.07, 95.02.66.00.15, 8.9, 46068 MiB, 350.00 W

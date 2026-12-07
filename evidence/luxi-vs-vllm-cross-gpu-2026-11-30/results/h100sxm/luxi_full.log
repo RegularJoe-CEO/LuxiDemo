@@ -1,0 +1,48 @@
+created this installation's own signing key: /root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/.luxi_state/demo_signing_key.hex (private, never shipped)
+full suite: 17 problems x 8 samples = 136 answers, up to 16,384 tokens each, on NVIDIA H100 80GB HBM3 (32 slots, reserve 15.0 GB). Records: /root/h2h/luxi_full/records
+17 jobs to run (0 already done)
+start 2026-11-30T16:53:38Z device NVIDIA H100 80GB HBM3 slots 32 maxctx 16823 rows 136 engine 795c71736e22e2f6 LX_V20=2 pages 4224 (7.34 MB each)
+  t=     30s rows 16/136 jobs 0/17 active 32 tokens 123216 tok/s 4107 J 13825 pages 592/4224 pauses 0
+  t=     60s rows 47/136 jobs 3/17 active 32 tokens 236335 tok/s 3938 J 28094 pages 681/4224 pauses 0
+  t=     90s rows 66/136 jobs 4/17 active 32 tokens 338434 tok/s 3760 J 42997 pages 930/4224 pauses 0
+  t=    120s rows 112/136 jobs 9/17 active 24 tokens 439800 tok/s 3664 J 57412 pages 665/4224 pauses 0
+  t=    150s rows 126/136 jobs 14/17 active 10 tokens 495500 tok/s 3303 J 70695 pages 437/4224 pauses 0
+  t=    180s rows 131/136 jobs 16/17 active 5 tokens 530978 tok/s 2950 J 84225 pages 342/4224 pauses 0
+  t=    210s rows 135/136 jobs 16/17 active 1 tokens 543049 tok/s 2586 J 96509 pages 105/4224 pauses 0
+DONE {"tokens": 546114, "steps": 29551, "prefill_s": 1.138, "decode_s": 224.765, "rows_done": 136, "jobs_done": 17, "pages": 4224, "page_MB": 7.34, "pauses": 0, "resumes": 0, "rerun_tokens": 0, "peak_active": 32, "peak_pages": 1090, "split": true, "plane_pages": 64, "plane_page_MB": 5.62, "wall_s": 228.4, "board_J": 103818.7, "tok_s": 2390.7, "J_per_tok": 0.19, "device": "NVIDIA H100 80GB HBM3", "slots": 32, "maxctx": 16823, "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36", "engine_mode": "LX_V20=2", "jobs": 17, "build": {"build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694", "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"}, "deck": "default", "cmb3": "default", "energy": "NVML board energy counter (GPU board only, not wall)"}
+{
+ "device": {
+  "name": "NVIDIA H100 80GB HBM3",
+  "compute_capability": "9.0",
+  "memory_gb": 85.0,
+  "driver": "595.112.07",
+  "torch": "2.13.0+cu129",
+  "torch_cuda": "12.9",
+  "arch": "sm_90 (H100, H200)"
+ },
+ "records": "/root/h2h/luxi_full/records",
+ "reference": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+ "wall_s": 241.8,
+ "weights_checksum_s": 0.0,
+ "own_records_verify": true,
+ "signer_public_key": "7cdbfb662068750cd5e178bf08e8d7dd1bf452291e9bf2c37801395626ac0352",
+ "vs_nov09_h100": {
+  "a": "/root/h2h/luxi-replay-demo-1.0.1-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+  "b": "/root/h2h/luxi_full/records",
+  "jobs": 17,
+  "jobs_outputs_identical": 17,
+  "answers": 136,
+  "answers_identical": 136,
+  "tokens_a": 546114,
+  "tokens_b": 546114,
+  "missing_in_b": [],
+  "engine_or_build_field_diffs": [
+   "build",
+   "build_sha256"
+  ],
+  "mismatches": [],
+  "all_outputs_identical": true
+ }
+}
+
+RESULT: 136/136 answers and 546,114 tokens identical to the signed Nov 9 H100 NVL records

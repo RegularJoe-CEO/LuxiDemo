@@ -1,0 +1,92 @@
+[
+ {
+  "gpu": "NVIDIA A40",
+  "cc": "8.6",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 684.8,
+  "luxi_slots": 32,
+  "vllm": "ran, 505,928 tokens, 970.8 tok/s"
+ },
+ {
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "cc": "8.6",
+  "driver": "580.126.09",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 933.0,
+  "luxi_slots": 32,
+  "vllm": "ran, 505,928 tokens, 875.4 tok/s"
+ },
+ {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cc": "8.0",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 1350.3,
+  "luxi_slots": 32,
+  "vllm": "ran, 505,928 tokens, 1,769.8 tok/s"
+ },
+ {
+  "gpu": "NVIDIA L4",
+  "cc": "8.9",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 287.4,
+  "luxi_slots": 32,
+  "vllm": "FAILED at startup: RuntimeError: cutlass_scaled_mm_sm89_fp8_batch_invariant_epilogue, quantization/w8a8/cutlass/scaled_mm_c2x_sm89_fp8_dispatch.cuh:406, "
+ },
+ {
+  "gpu": "NVIDIA L40S",
+  "cc": "8.9",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 881.0,
+  "luxi_slots": 32,
+  "vllm": "FAILED at startup: RuntimeError: cutlass_scaled_mm_sm89_fp8_batch_invariant_epilogue, quantization/w8a8/cutlass/scaled_mm_c2x_sm89_fp8_dispatch.cuh:406, "
+ },
+ {
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cc": "8.9",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 1028.3,
+  "luxi_slots": 32,
+  "vllm": "FAILED at startup: RuntimeError: cutlass_scaled_mm_sm89_fp8_batch_invariant_epilogue, quantization/w8a8/cutlass/scaled_mm_c2x_sm89_fp8_dispatch.cuh:406, "
+ },
+ {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "cc": "9.0",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 2390.7,
+  "luxi_slots": 32,
+  "vllm": "ran, 518,939 tokens, 4,474.9 tok/s"
+ },
+ {
+  "gpu": "NVIDIA H100 NVL",
+  "cc": "9.0",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 2003.7,
+  "luxi_slots": 32,
+  "vllm": "ran, 518,939 tokens, 3,773.2 tok/s"
+ },
+ {
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cc": "12.0",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 1870.9,
+  "luxi_slots": 32,
+  "vllm": "FAILED at startup: RuntimeError: dispatch_scaled_mm, quantization/w8a8/cutlass/c3x/scaled_mm_helper.hpp:34, Int8 not supported on SM120. Use FP8 quantization inste"
+ },
+ {
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cc": "12.0",
+  "driver": "595.112.07",
+  "luxi": "136/136 identical to signed Nov 9 H100 NVL record",
+  "luxi_tok_s": 1801.4,
+  "luxi_slots": 32,
+  "vllm": "FAILED at startup: RuntimeError: dispatch_scaled_mm, quantization/w8a8/cutlass/c3x/scaled_mm_helper.hpp:34, Int8 not supported on SM120. Use FP8 quantization inste"
+ }
+]
