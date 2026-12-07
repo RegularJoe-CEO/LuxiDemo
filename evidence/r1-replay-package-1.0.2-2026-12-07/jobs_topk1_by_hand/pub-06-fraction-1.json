@@ -1,0 +1,45 @@
+{
+ "job_id": "pub-06-fraction-1",
+ "sampling": {
+  "temperature": "1.0",
+  "top_k": 1,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>Simplify the fraction 84/126.<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      50,
+      70206,
+      279,
+      19419,
+      220,
+      23,
+      19,
+      14,
+      16,
+      17,
+      21,
+      13,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 e3b254efdefcd07a4eacb2294ac2d9345f8fa8825704f93d25ce508146cd5bc3"
+}

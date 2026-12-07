@@ -1,0 +1,42 @@
+{
+ "job_id": "pub-07-word-1",
+ "sampling": {
+  "temperature": 0,
+  "top_k": 0,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>Name the capital of Australia in one word.<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      675,
+      279,
+      6722,
+      315,
+      8330,
+      304,
+      825,
+      3409,
+      13,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 61f8cf5ad08e9dc22c3782e872272399057b98ee0554abc668100017770a8daa"
+}

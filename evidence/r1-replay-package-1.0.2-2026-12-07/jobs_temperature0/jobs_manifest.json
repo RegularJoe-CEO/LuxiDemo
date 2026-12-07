@@ -1,0 +1,68 @@
+{
+ "tokenizer": {
+  "file": "tokenizer.json",
+  "sha256": "88145e3c3249adc2546ede277e9819d6e405e19072456e4b521cbc724bd60773",
+  "revision": "925259de674c80799e9455bfcd2bf50f999022cb"
+ },
+ "chat_template": "<｜begin▁of▁sentence｜><｜User｜>{prompt}<｜Assistant｜><think>\\n",
+ "sampling": {
+  "temperature": 0,
+  "top_k": 0,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "jobs": [
+  {
+   "job_id": "pub-00-arith-1",
+   "prompt_sha256": "99afe643c06d16be49e3e16a637396aa74d616ae0e17427339449f60a66bc389",
+   "rendered_sha256": "deaae587a7e693fb93cbe215ed20822e02c7bd4590246c306c6c01301d667101",
+   "prompt_tokens": 21
+  },
+  {
+   "job_id": "pub-01-arith-2",
+   "prompt_sha256": "9558df31d5e10caabb140bc55dd14d0ba795493072ecc856e95f013e128546fc",
+   "rendered_sha256": "ad09bf2ab5b7596a6fa6c7349eedc94b966d33877404d42fbbb93913243cbf64",
+   "prompt_tokens": 29
+  },
+  {
+   "job_id": "pub-02-prime-1",
+   "prompt_sha256": "a3e32dfd35fc33bd7778f54f9c6dac0c8f4f28e8b3b6cb4e31be54a4dc7bff1b",
+   "rendered_sha256": "f870771814bd591984df8a2590452344b1961c28b97548a939db85a8edcff0ed",
+   "prompt_tokens": 25
+  },
+  {
+   "job_id": "pub-03-algebra-1",
+   "prompt_sha256": "e97b060861b7467bcf9a89971a0a0d1ec6e126141d317451caacf053377558dd",
+   "rendered_sha256": "8552a4df5c371cef224ef66f21bbf72a1556a999a18be37b1d1383bf94c2fa98",
+   "prompt_tokens": 21
+  },
+  {
+   "job_id": "pub-04-geometry-1",
+   "prompt_sha256": "32374fad8a8024631f5c15354423f4b5772a0401167e109878e65c2422151944",
+   "rendered_sha256": "4523692db08d736e2ee8700e8b025b717f5f92e3707ed571b313ddaba5658bd5",
+   "prompt_tokens": 25
+  },
+  {
+   "job_id": "pub-05-seq-1",
+   "prompt_sha256": "66539b3001745849cedfb287a1306287f6e931cd5b5d5e7bed182f21ecc33c0e",
+   "rendered_sha256": "33be8220fa74f378ac28d704c69e95e5272d76ac346baba1542d62843f1ec2d9",
+   "prompt_tokens": 31
+  },
+  {
+   "job_id": "pub-06-fraction-1",
+   "prompt_sha256": "e3b254efdefcd07a4eacb2294ac2d9345f8fa8825704f93d25ce508146cd5bc3",
+   "rendered_sha256": "1b67b227d4a516d6b92295e48efebac3e970063467b1cea91553e6a5af9069be",
+   "prompt_tokens": 17
+  },
+  {
+   "job_id": "pub-07-word-1",
+   "prompt_sha256": "61f8cf5ad08e9dc22c3782e872272399057b98ee0554abc668100017770a8daa",
+   "rendered_sha256": "b0384dd80bccbd5c0ee96110aaa89beed02b667cd1003d01817536671ebaa562",
+   "prompt_tokens": 14
+  }
+ ]
+}

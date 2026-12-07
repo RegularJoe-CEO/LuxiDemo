@@ -1,0 +1,13 @@
+1 jobs to run (0 already done)
+start 2026-12-07T18:35:57Z device NVIDIA GeForce RTX 3090 slots 32 maxctx 16823 rows 1 engine 795c71736e22e2f6 LX_V20=2 pages 795 (7.34 MB each)
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [2,0,0], thread: [97,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "lx_evalrun.py", line 284, in init lx_evalrun
+  File "lx_evalrun.py", line 224, in lx_evalrun.admit
+  File "lx_sample.py", line 51, in lx_sample.sample_torch
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+

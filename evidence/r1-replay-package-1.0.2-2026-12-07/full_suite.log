@@ -1,0 +1,59 @@
+full suite: 17 problems x 8 samples = 136 answers, up to 16,384 tokens each, on NVIDIA GeForce RTX 3090 (32 slots, reserve 19.0 GB). Records: /root/t_full/records
+17 jobs to run (0 already done)
+start 2026-12-07T18:20:12Z device NVIDIA GeForce RTX 3090 slots 32 maxctx 16823 rows 136 engine 795c71736e22e2f6 LX_V20=2 pages 771 (7.34 MB each)
+  t=     30s rows 0/136 jobs 0/17 active 32 tokens 53472 tok/s 1782 J 10358 pages 464/771 pauses 0
+  t=     60s rows 4/136 jobs 0/17 active 32 tokens 97956 tok/s 1632 J 20848 pages 723/771 pauses 0
+  t=     90s rows 18/136 jobs 1/17 active 32 tokens 141618 tok/s 1573 J 31274 pages 675/771 pauses 0
+  t=    120s rows 30/136 jobs 2/17 active 32 tokens 185758 tok/s 1547 J 41715 pages 681/771 pauses 0
+  t=    150s rows 45/136 jobs 2/17 active 32 tokens 228877 tok/s 1525 J 52165 pages 672/771 pauses 0
+  t=    180s rows 49/136 jobs 4/17 active 21 tokens 266304 tok/s 1477 J 62675 pages 750/771 pauses 13
+  t=    210s rows 52/136 jobs 4/17 active 16 tokens 291629 tok/s 1387 J 73166 pages 761/771 pauses 20
+  t=    240s rows 60/136 jobs 4/17 active 19 tokens 312923 tok/s 1302 J 83614 pages 770/771 pauses 29
+  t=    270s rows 68/136 jobs 6/17 active 32 tokens 345628 tok/s 1279 J 94011 pages 711/771 pauses 40
+  t=    300s rows 79/136 jobs 7/17 active 23 tokens 381605 tok/s 1271 J 104437 pages 770/771 pauses 56
+  t=    330s rows 96/136 jobs 8/17 active 32 tokens 421523 tok/s 1276 J 114912 pages 570/771 pauses 61
+  t=    360s rows 119/136 jobs 12/17 active 17 tokens 459553 tok/s 1275 J 125331 pages 396/771 pauses 61
+  t=    390s rows 126/136 jobs 14/17 active 10 tokens 481291 tok/s 1233 J 135747 pages 326/771 pauses 61
+  t=    420s rows 126/136 jobs 14/17 active 10 tokens 498751 tok/s 1187 J 146208 pages 461/771 pauses 61
+  t=    450s rows 127/136 jobs 14/17 active 9 tokens 514864 tok/s 1143 J 156671 pages 539/771 pauses 61
+  t=    480s rows 130/136 jobs 16/17 active 6 tokens 528361 tok/s 1100 J 167099 pages 386/771 pauses 61
+  t=    510s rows 133/136 jobs 16/17 active 3 tokens 536349 tok/s 1051 J 177597 pages 239/771 pauses 61
+  t=    540s rows 134/136 jobs 16/17 active 2 tokens 541632 tok/s 1002 J 188052 pages 192/771 pauses 61
+  t=    570s rows 135/136 jobs 16/17 active 1 tokens 543995 tok/s 954 J 198507 pages 113/771 pauses 61
+DONE {"tokens": 546114, "steps": 31371, "prefill_s": 9.658, "decode_s": 586.693, "rows_done": 136, "jobs_done": 17, "pages": 771, "page_MB": 7.34, "pauses": 61, "resumes": 61, "rerun_tokens": 64681, "peak_active": 32, "peak_pages": 771, "split": true, "plane_pages": 64, "plane_page_MB": 5.62, "wall_s": 599.8, "board_J": 208719.9, "tok_s": 910.5, "J_per_tok": 0.382, "device": "NVIDIA GeForce RTX 3090", "slots": 32, "maxctx": 16823, "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36", "engine_mode": "LX_V20=2", "jobs": 17, "build": {"build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694", "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"}, "deck": "default", "cmb3": "default", "energy": "NVML board energy counter (GPU board only, not wall)"}
+{
+ "device": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "compute_capability": "8.6",
+  "memory_gb": 25.3,
+  "driver": "595.112.07",
+  "torch": "2.13.0+cu129",
+  "torch_cuda": "12.9",
+  "arch": "sm_86 (RTX 30 series, RTX A6000, A40)"
+ },
+ "records": "/root/t_full/records",
+ "reference": "/root/luxi-replay-demo-1.0.2-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+ "wall_s": 615.4,
+ "weights_checksum_s": 0.0,
+ "own_records_verify": true,
+ "signer_public_key": "77f191c47452678a4b0a5c129dad1c22a79652c8d2bd5329f344dc662304e918",
+ "vs_nov09_h100": {
+  "a": "/root/luxi-replay-demo-1.0.2-linux-x86_64/reference/nov09_h100_nvl_signed/full_suite",
+  "b": "/root/t_full/records",
+  "jobs": 17,
+  "jobs_outputs_identical": 17,
+  "answers": 136,
+  "answers_identical": 136,
+  "tokens_a": 546114,
+  "tokens_b": 546114,
+  "missing_in_b": [],
+  "engine_or_build_field_diffs": [
+   "build",
+   "build_sha256"
+  ],
+  "mismatches": [],
+  "all_outputs_identical": true
+ }
+}
+
+RESULT: 136/136 answers and 546,114 tokens identical to the signed Nov 9 H100 NVL records

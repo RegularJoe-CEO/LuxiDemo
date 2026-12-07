@@ -1,0 +1,59 @@
+{
+ "job_id": "pub-05-seq-1",
+ "sampling": {
+  "temperature": 0,
+  "top_k": 0,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>What is the next number in the sequence 2, 6, 12, 20, 30?<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      3838,
+      374,
+      279,
+      1790,
+      1372,
+      304,
+      279,
+      8500,
+      220,
+      17,
+      11,
+      220,
+      21,
+      11,
+      220,
+      16,
+      17,
+      11,
+      220,
+      17,
+      15,
+      11,
+      220,
+      18,
+      15,
+      30,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 66539b3001745849cedfb287a1306287f6e931cd5b5d5e7bed182f21ecc33c0e"
+}

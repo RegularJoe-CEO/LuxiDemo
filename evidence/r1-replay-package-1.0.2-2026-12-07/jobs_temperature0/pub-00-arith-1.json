@@ -1,0 +1,49 @@
+{
+ "job_id": "pub-00-arith-1",
+ "sampling": {
+  "temperature": 0,
+  "top_k": 0,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>What is 17 multiplied by 23? Give only the number.<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      3838,
+      374,
+      220,
+      16,
+      22,
+      54916,
+      553,
+      220,
+      17,
+      18,
+      30,
+      20678,
+      1172,
+      279,
+      1372,
+      13,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 99afe643c06d16be49e3e16a637396aa74d616ae0e17427339449f60a66bc389"
+}

@@ -1,0 +1,49 @@
+{
+ "job_id": "pub-03-algebra-1",
+ "sampling": {
+  "temperature": 0,
+  "top_k": 0,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>Solve for x: 3x + 7 = 31.<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      50,
+      3948,
+      369,
+      856,
+      25,
+      220,
+      18,
+      87,
+      488,
+      220,
+      22,
+      284,
+      220,
+      18,
+      16,
+      13,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 e97b060861b7467bcf9a89971a0a0d1ec6e126141d317451caacf053377558dd"
+}

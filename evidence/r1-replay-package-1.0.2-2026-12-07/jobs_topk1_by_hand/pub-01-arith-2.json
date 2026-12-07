@@ -1,0 +1,57 @@
+{
+ "job_id": "pub-01-arith-2",
+ "sampling": {
+  "temperature": "1.0",
+  "top_k": 1,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 1024,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>A train travels 150 km in 2.5 hours. What is its average speed in km/h?<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      32,
+      5426,
+      34192,
+      220,
+      16,
+      20,
+      15,
+      13136,
+      304,
+      220,
+      17,
+      13,
+      20,
+      4115,
+      13,
+      3555,
+      374,
+      1181,
+      5461,
+      4628,
+      304,
+      13136,
+      7530,
+      30,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.2; prompt_sha256 9558df31d5e10caabb140bc55dd14d0ba795493072ecc856e95f013e128546fc"
+}
