@@ -4,7 +4,7 @@ Luxi demos are distributed as **compiled evaluation binaries**. Evaluators can
 run the tools, supply inputs, inspect outputs, and compare **output vector hashes**
 (and signed calculation receipts) without receiving the private implementation source.
 
-**Portfolio:** LuxiEdge is one core engine with seven commercial products ([luxiedge.com](https://luxiedge.com)). Only some have anything public here, and they are not equally validated. Public downloads in this repository: the **Luxi inference replay demo** (Demo 1, closed binary, Linux x86_64) and the free **LuxiBook** demo (Demo 0, includes **LuxiSize**). The LuxiQuant Risk State Engine (Risk Runtime v0.4.2) has no public download or public prices ([luxiedge.com/luxiquant](https://luxiedge.com/luxiquant)). Haplotastic has no public package here.  
+**Portfolio:** LuxiEdge is one core engine with six commercial products ([luxiedge.com](https://luxiedge.com)). Only some have anything public here, and they are not equally validated. Public downloads in this repository: the **LuxiEdge replay demo** (Demo 1, closed binary, Linux x86_64) and the free **LuxiBook** demo (Demo 0, includes **LuxiSize**). The LuxiQuant Risk State Engine (Risk Runtime v0.4.2) has no public download or public prices ([luxiedge.com/luxiquant](https://luxiedge.com/luxiquant)). Haplotastic has no public package here.  
 This repo ships **binaries + markdown only** - marketing HTML lives on Replit (luxiedge.com), not here.
 
 ## Demo 0: LuxiBook - CSV European options + attested receipt (the Quant try)
@@ -98,16 +98,16 @@ pip install cryptography && python3 luxirisk/test-vectors/verify_receipts.py
 
 ## Demo 1: Luxi inference replay (closed binary, Linux x86_64)
 
-**Current inference download. Closed binary, evaluation license; engine source private.** A frozen DeepSeek-R1-Distill-Qwen-7B w8a8 job from the November 2026 R1 evaluation, replayed by a closed-binary build of the Luxi engine (Attention Transformer v2, engine v27 final). Runs on an NVIDIA GPU (compute capability 8.0, 8.6, 8.9, 9.0 or 12.0) or an x86_64 CPU (tested: AMD EPYC 7543, Intel Xeon Gold 6342 and one sandbox CPU whose model the VM did not expose). Not a chat app, API server or speed benchmark.
+**Current inference download. Closed binary, evaluation license; engine source private.** A frozen DeepSeek-R1-Distill-Qwen-7B w8a8 job from the November 2026 R1 evaluation, replayed by a closed-binary build of the LuxiEdge Inference Engine (Attention Transformer v2, engine v27 final). Runs on an NVIDIA GPU (compute capability 8.0, 8.6, 8.9, 9.0 or 12.0) or an x86_64 CPU (tested: AMD EPYC 7543, Intel Xeon Gold 6342 and one sandbox CPU whose model the VM did not expose). Not a chat app, API server or speed benchmark.
 
 | File | sha256 |
 |---|---|
-| [`downloads/luxi-replay-demo/luxi-replay-demo-1.0.1-linux-x86_64.tar.gz`](downloads/luxi-replay-demo/luxi-replay-demo-1.0.1-linux-x86_64.tar.gz) (25,476,758 bytes) | `c2114aa7bd6c47822bdf94de2f7d77f1aa773a32dcc3268072cfb979c2e5c8b3` |
+| [`downloads/luxi-replay-demo/luxi-replay-demo-1.0.2-linux-x86_64.tar.gz`](downloads/luxi-replay-demo/luxi-replay-demo-1.0.2-linux-x86_64.tar.gz) (25,587,543 bytes) | `e565986948504bbab456e794e17b30748cac0d5141dacdebe37640e47ec8401a` |
 
 ```bash
-curl -LO https://github.com/RegularJoe-CEO/LuxiDemo/raw/88ebbe60311070f292cb81ba07a7132242ca694a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.1-linux-x86_64.tar.gz
-echo "c2114aa7bd6c47822bdf94de2f7d77f1aa773a32dcc3268072cfb979c2e5c8b3  luxi-replay-demo-1.0.1-linux-x86_64.tar.gz" | sha256sum -c
-tar xzf luxi-replay-demo-1.0.1-linux-x86_64.tar.gz && cd luxi-replay-demo-1.0.1-linux-x86_64
+curl -LO https://github.com/RegularJoe-CEO/LuxiDemo/raw/ab2ed96ae655991ba69ff080e5ffad0db5d6400a/downloads/luxi-replay-demo/luxi-replay-demo-1.0.2-linux-x86_64.tar.gz
+echo "e565986948504bbab456e794e17b30748cac0d5141dacdebe37640e47ec8401a  luxi-replay-demo-1.0.2-linux-x86_64.tar.gz" | sha256sum -c
+tar xzf luxi-replay-demo-1.0.2-linux-x86_64.tar.gz && cd luxi-replay-demo-1.0.2-linux-x86_64
 sha256sum -c SHA256SUMS
 ./install.sh --gpu                 # or --cpu
 ./luxi fetch-model                 # 8.7 GB from Hugging Face, sha256-checked
@@ -119,9 +119,11 @@ sha256sum -c SHA256SUMS
      --trusted-key reference/keys/luxi_benchmark_key_2026-11.pub
 ./luxi compare <record from machine A> <record from machine B>
 ./luxi full-suite --device gpu     # 136 answers vs the signed November 9 H100 NVL records
+./luxi make-jobs --prompts prompts.jsonl --temperature 0 --max-new 1024 --seed 2026 --out my_jobs   # new in 1.0.2: your own prompts
+./luxi run --device gpu --jobs "my_jobs/*.json" --out my_run
 ```
 
-Tested on November 10, 2026 from a clean install. Release 1.0.1: the 32-token replay was identical to the signed November 9 H100 NVL short record on an RTX A6000, its host CPU (Intel Xeon Gold 6342) and a sandbox x86_64 CPU, and the full suite matched 136/136 answers and 546,114 tokens of the signed November 9 H100 NVL records on the RTX A6000. Release 1.0.0, which ships the same engine files: identical 32-token records on an RTX 5090, an A40, their host CPUs (AMD EPYC 7543, Intel Xeon Gold 6342) and the sandbox CPU, also identical to the 1.0.1 records, and the full suite matched 136/136 on the RTX 5090 and the A40. Other listed GPUs are compiled for but were not run with this build. Release 1.0.0 (sha256 `b1f6cf0b…39c9`) stays in the same folder. Exact commands, license, identities, changes and limits: [`downloads/luxi-replay-demo/README.md`](downloads/luxi-replay-demo/README.md). Evidence: [`evidence/r1-replay-package-1.0.1-2026-11-10/`](evidence/r1-replay-package-1.0.1-2026-11-10/), [`evidence/r1-replay-package-2026-11-10/`](evidence/r1-replay-package-2026-11-10/) and [`evidence/r1-distill-7b-gpu-swap-2026-11-09/`](evidence/r1-distill-7b-gpu-swap-2026-11-09/). Your own model or workload: [private GPU-swap evaluation](https://luxiedge.com/contact#gpu-swap-evaluation).
+Release 1.0.2 (December 7, 2026, internal measurement): clean install on one RunPod RTX 3090 pod (driver 595.112.07); the 32-token replay was identical to the signed November 9 H100 NVL record and the full suite matched 136/136 answers and 546,114 tokens (the full suite ran on the first build of 1.0.2; the final package differs only in documentation text and two help or comment strings). Eight prompts at temperature 0 ended at EOS and were identical across two runs. Only the RTX 3090 was run with 1.0.2. Evidence: [`evidence/r1-replay-package-1.0.2-2026-12-07/`](evidence/r1-replay-package-1.0.2-2026-12-07/). Later evidence on release 1.0.1: [driver and CUDA matrix](evidence/r1-replay-driver-cuda-matrix-2026-11-29/), [second full suite](evidence/r1-replay-full-suite-driver-580-2026-11-29/) and [10-GPU comparison with vLLM](evidence/luxi-vs-vllm-cross-gpu-2026-11-30/). Tested on November 10, 2026 from a clean install. Release 1.0.1: the 32-token replay was identical to the signed November 9 H100 NVL short record on an RTX A6000, its host CPU (Intel Xeon Gold 6342) and a sandbox x86_64 CPU, and the full suite matched 136/136 answers and 546,114 tokens of the signed November 9 H100 NVL records on the RTX A6000. Release 1.0.0, which ships the same engine files: identical 32-token records on an RTX 5090, an A40, their host CPUs (AMD EPYC 7543, Intel Xeon Gold 6342) and the sandbox CPU, also identical to the 1.0.1 records, and the full suite matched 136/136 on the RTX 5090 and the A40. Other listed GPUs are compiled for but were not run with this build. Releases 1.0.1 (sha256 `c2114aa7…c8b3`) and 1.0.0 (sha256 `b1f6cf0b…39c9`) stay in the same folder. Exact commands, license, identities, changes and limits: [`downloads/luxi-replay-demo/README.md`](downloads/luxi-replay-demo/README.md). Evidence: [`evidence/r1-replay-package-1.0.1-2026-11-10/`](evidence/r1-replay-package-1.0.1-2026-11-10/), [`evidence/r1-replay-package-2026-11-10/`](evidence/r1-replay-package-2026-11-10/) and [`evidence/r1-distill-7b-gpu-swap-2026-11-09/`](evidence/r1-distill-7b-gpu-swap-2026-11-09/). Your own model or workload: [private GPU-swap evaluation](https://luxiedge.com/contact#gpu-swap-evaluation).
 
 ## Demo 2: version-100 serve (historical API toy)
 
@@ -154,7 +156,7 @@ Download the matching files from the
 
 - `luxiedge-demo-<platform>`: 30-operator numerical demo and REST service
 - `luxiedge-lite-<platform>`: smaller numerical evaluation surface
-- `luxi-tools-<platform>`: ATE, energy, orbital, and robotics demonstrations
+- `luxi-tools-<platform>`: ATE, orbital, and robotics demonstrations
 - matching `.sha256` files
 
 Example for Linux x86-64:
@@ -237,20 +239,14 @@ They were not re-measured on the other three machines.
 ```
 
 The command reports NORMAL and WNSM receipts, maximum output difference,
-payload bytes avoided, and an estimated energy field. Treat estimated energy as
-illustrative unless a corresponding measured evidence pack is cited.
+and payload bytes avoided.
 
 The tested Linux x86-64 build reported identical NORMAL/WNSM receipts and
 `0.00e0` maximum output difference.
 
-## Demo 6: energy-path illustration
+## Demo 6: retired
 
-```bash
-./luxi-tools-linux-x86_64 energy
-```
-
-This command illustrates payload-avoidance accounting at several shapes. It is
-not the Version 99 H100 measurement and is not facility-energy evidence.
+This demo has been removed from the public material.
 
 ## Demo 7: scientific solvers
 
@@ -279,7 +275,7 @@ runnable engine or a raw-output comparison; for a runnable replay use [Demo 1](#
 python3 scripts/verify_v99_pack.py
 ```
 
-The verifier recomputes the published throughput and GPU-board-energy ratios
+The verifier recomputes the published throughput ratios
 from the retained per-run table. It exposes the evidence contract, not the
 proprietary engine source. See also [`scripts/README.md`](scripts/README.md).
 
@@ -290,7 +286,7 @@ proprietary engine source. See also [`scripts/README.md`](scripts/README.md).
 | **LuxiBook** (free demo) | CSV BS/Black-76 + Greeks + output-vector hash + Ed25519 `lxq2_` receipt; macOS + Linux CPU + Linux CUDA | Free demonstration only; not evidence for the Risk State Engine; no universal GPU claim |
 | **LuxiSize** (sizing calculator in LuxiBook) | Offline calculator CLI + Ed25519 `lxr1_` receipts + verify + public vectors | [**luxirisk-v0.2**](https://github.com/RegularJoe-CEO/LuxiDemo/releases/tag/luxirisk-v0.2) (**OS binaries not code-signed**; Gatekeeper/SmartScreen friction) |
 | LuxiQuant numerical | v3.0 binary validation + REST + operator receipts | Keep secondary to Book; optional multi-platform numerical matrix |
-| **Inference** (commercial product) | Demo 1: closed-binary R1 replay package (GPU and CPU replay, offline verify, tamper test, compare, 136-answer GPU suite); November 9 nine-GPU evidence; November 10 package test. Historical: September H100 benchmarks vs vLLM and SGLang ([`BENCHMARKS.md`](BENCHMARKS.md)), drift demo ([`INFERENCE.md`](INFERENCE.md#drift-demo)), Version 99 verifier, serve API toy | Run the package on more GPU types; your own model or workload through a [private GPU-swap evaluation](https://luxiedge.com/contact#gpu-swap-evaluation) |
+| **Inference** (commercial product) | Demo 1: closed-binary R1 replay package (GPU and CPU replay, offline verify, tamper test, compare, 136-answer GPU suite, your own prompts); November 9 nine-GPU evidence; November 10 package test; November 29 and 30 and December 7 tests. Historical: September H100 benchmarks vs vLLM and SGLang ([`BENCHMARKS.md`](BENCHMARKS.md)), drift demo ([`INFERENCE.md`](INFERENCE.md#drift-demo)), Version 99 verifier, serve API toy | Run the package on more GPU types; your own model or workload through a [private GPU-swap evaluation](https://luxiedge.com/contact#gpu-swap-evaluation) |
 | Haplotastic (commercial product) | None in this repository | [luxiedge.com/haplotastic](https://luxiedge.com/haplotastic) |
 | Genomics research (Dorado, PairHMM) | Oxford Nanopore Dorado basecaller drift proof + like-for-like CUPTI GPU kernel timings ([`proofs/dorado-drift/DORADO_DRIFT.md`](proofs/dorado-drift/DORADO_DRIFT.md)); Deterministic-PairHMM paper | Research studies of single workloads, not a Haplotastic variant-calling benchmark package; no public engine |
 | LuxiPak | None | Admission/placement trace versus a baseline |

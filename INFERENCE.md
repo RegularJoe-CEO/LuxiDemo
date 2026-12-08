@@ -23,13 +23,13 @@ Frozen engine v27 (`795c71736e22e2f6`), DeepSeek-R1-Distill-Qwen-7B w8a8 (RedHat
 - A40 soak: 1,502 calls, 1,239 checks, zero mismatches.
 - vLLM 0.32 normal was faster and cheaper per token wherever the tested int8 configuration ran. Its sequence matches are against its own H100 reference, not Luxi. Different sequences do not establish accuracy errors.
 - The rental-choice comparison is Luxi versus Luxi: RTX 5090 delivered about 80% of Luxi H100 throughput at about one-third of its calculated rental cost per output token. November rental rates exclude licensing and other operating costs; they are not API prices or current rental offers.
-- Internal measurements, one cloud, fixed tested configurations. Single performance runs; initial 32-slot timings include one-time compilation. NVML GPU-board energy is not facility electricity.
+- Internal measurements, one cloud, fixed tested configurations. Single performance runs; initial 32-slot timings include one-time compilation.
 
-Full table (throughput, rental cost, board energy, vLLM comparator): [`evidence/r1-distill-7b-gpu-swap-2026-11-09/README.md`](evidence/r1-distill-7b-gpu-swap-2026-11-09/README.md). Its [`records/`](evidence/r1-distill-7b-gpu-swap-2026-11-09/records/) folder holds the per-GPU signed records, recovered on November 10 and added unchanged: every one verifies with the benchmark key, and each GPU's 136 answers re-compare identical to the H100 NVL reference with the folder's offline verifier. The folder also states which November 9 files are still not public.
+Full table (throughput, rental cost, vLLM comparator): [`evidence/r1-distill-7b-gpu-swap-2026-11-09/README.md`](evidence/r1-distill-7b-gpu-swap-2026-11-09/README.md). Its [`records/`](evidence/r1-distill-7b-gpu-swap-2026-11-09/records/) folder holds the per-GPU signed records, recovered on November 10 and added unchanged: every one verifies with the benchmark key, and each GPU's 136 answers re-compare identical to the H100 NVL reference with the folder's offline verifier. The folder also states which November 9 files are still not public.
 
 ### November 10 public replay package tests
 
-November 10, 2026 package tests (internal measurement), each from a clean install of each tarball with no private source or credentials. **Release 1.0.1** on a RunPod RTX A6000 pod and on a separate x86_64 sandbox VM: the 32-token replay produced the same token ids and per-step logit fingerprints as the signed November 9 H100 NVL short record (recovered on November 10 and shipped in the package; step root `158ee5ae768cb633…`) on the RTX A6000 twice, its host CPU (Intel Xeon Gold 6342) once and the sandbox CPU twice. The full suite on the RTX A6000 matched all 136 answers and 546,114 tokens of the 17 signed November 9 H100 NVL records (662.7 s at 32 slots, 824.1 output tokens/s, 0.362 GPU-board joules per token). **Release 1.0.0**, which ships the same engine files, on a RunPod RTX 5090 pod and a RunPod A40 pod (GPU twice, host CPU once on each: AMD EPYC 7543, Intel Xeon Gold 6342) and the sandbox CPU (twice): identical 32-token records, which also compare identical to the 1.0.1 records; full suite 136/136 answers and 546,114 tokens on the RTX 5090 (301.6 s, 1,810.5 tokens/s, 0.230 J per token) and the A40 (799.0 s, 683.5 tokens/s, 0.424 J per token), and the two GPUs matched each other on all 17 jobs. On every machine each record verified offline against that installation's public key and was rejected under a wrong key, and the tamper test rejected every tested edit (changed token, per-step fingerprint, prompt token, seed or temperature; a dropped token; a re-signed forgery). Full-suite timings are single runs; NVML GPU-board energy is not wall power. Speed is not the claim: on November 9, vLLM 0.32 normal was faster and cheaper per token wherever its int8 configuration ran. Raw outputs: [`evidence/r1-replay-package-1.0.1-2026-11-10/`](evidence/r1-replay-package-1.0.1-2026-11-10/) (1.0.1) and [`evidence/r1-replay-package-2026-11-10/`](evidence/r1-replay-package-2026-11-10/) (1.0.0).
+November 10, 2026 package tests (internal measurement), each from a clean install of each tarball with no private source or credentials. **Release 1.0.1** on a RunPod RTX A6000 pod and on a separate x86_64 sandbox VM: the 32-token replay produced the same token ids and per-step logit fingerprints as the signed November 9 H100 NVL short record (recovered on November 10 and shipped in the package; step root `158ee5ae768cb633…`) on the RTX A6000 twice, its host CPU (Intel Xeon Gold 6342) once and the sandbox CPU twice. The full suite on the RTX A6000 matched all 136 answers and 546,114 tokens of the 17 signed November 9 H100 NVL records (662.7 s at 32 slots, 824.1 output tokens/s). **Release 1.0.0**, which ships the same engine files, on a RunPod RTX 5090 pod and a RunPod A40 pod (GPU twice, host CPU once on each: AMD EPYC 7543, Intel Xeon Gold 6342) and the sandbox CPU (twice): identical 32-token records, which also compare identical to the 1.0.1 records; full suite 136/136 answers and 546,114 tokens on the RTX 5090 (301.6 s, 1,810.5 tokens/s, 0.230 J per token) and the A40 (799.0 s, 683.5 tokens/s, 0.424 J per token), and the two GPUs matched each other on all 17 jobs. On every machine each record verified offline against that installation's public key and was rejected under a wrong key, and the tamper test rejected every tested edit (changed token, per-step fingerprint, prompt token, seed or temperature; a dropped token; a re-signed forgery). Full-suite timings are single runs. Speed is not the claim: on November 9, vLLM 0.32 normal was faster and cheaper per token wherever its int8 configuration ran. Raw outputs: [`evidence/r1-replay-package-1.0.1-2026-11-10/`](evidence/r1-replay-package-1.0.1-2026-11-10/) (1.0.1) and [`evidence/r1-replay-package-2026-11-10/`](evidence/r1-replay-package-2026-11-10/) (1.0.0).
 
 The package is a new build identity (`build_sha256` `9f7931d9…6694`, shared by releases 1.0.0 and 1.0.1, which ship the same engine files), compiled from the same v27 source. Its GPU matrix-multiply library differs from the one used on November 9; the model, quantization, sampler and reference outputs are unchanged. It does not inherit the November 9 nine-GPU result and was validated separately: its own tested machines are listed above.
 
@@ -38,7 +38,7 @@ The package is a new build identity (`build_sha256` `9f7931d9…6694`, shared by
 The results in this section concern Qwen2-7B-Instruct and earlier engine builds, measured September 25-26, 2026. Their normal-speed, deterministic-mode and quality claims do not transfer to the November v27 build or the replay package.
 
 
-**LuxiEdge keeps Qwen2-7B outputs bit-identical across every batch size we tested on an H100, runs at normal serving speed, and is faster and uses less energy than the deterministic modes of vLLM and SGLang in every test we ran.**
+**LuxiEdge keeps Qwen2-7B outputs bit-identical across every batch size we tested on an H100, ran at about normal vLLM 0.25.1 speed, and was faster than the deterministic modes of vLLM and SGLang in every September 2026 test we ran.** LuxiEdge makes no energy-per-token claim.
 
 Identical outputs usually cost speed: vLLM's batch-invariant mode and SGLang's deterministic mode both run slower than their normal modes. LuxiEdge gives identical outputs at about the speed of normal vLLM 0.25.1 and SGLang 0.5.19.
 
@@ -51,18 +51,16 @@ Each ratio compares Luxi with one engine on the same GPU, in alternating blocks 
 | Luxi compared with | Long prompts (2k–32k tokens) | Token generation (1k-token prompt, 256 tokens, batch 1, 16 and 64) |
 |---|---|---|
 | **Normal modes (not batch-invariant)** | | |
-| vLLM 0.25.1 | 3–7% faster, 2–5% less energy per token | Same speed (within 2%), 2–7% more energy per token |
-| SGLang 0.5.19 (fp16) | 1.3–4.6% faster, 1.0–4.1% less energy per token | From 1.5% slower (batch 1) to 4.3% faster, 1–7% more energy per token |
+| vLLM 0.25.1 | 3–7% faster | Same speed (within 2%) |
+| SGLang 0.5.19 (fp16) | 1.3–4.6% faster | From 1.5% slower (batch 1) to 4.3% faster |
 | **Deterministic modes** | | |
-| vLLM 0.25.1 batch-invariant mode | 6–10% faster, 5–7% less energy per token | 1.5–2.7× faster, 16–50% less energy per token |
-| SGLang 0.5.19 deterministic, bf16 | 1.18–1.20× faster, 14–17% less energy per token | 1.21–1.26× faster, 10–13% less energy per token |
-| SGLang 0.5.19 deterministic, fp16 | 1.21–1.24× faster, 17–19% less energy per token | 1.72–2.86× faster, 24–51% less energy per token |
-
-The tradeoff: when generating tokens, Luxi uses 1–7% more energy per token than normal vLLM and SGLang. To stay batch-invariant it keeps one matrix-multiply setup per shape at every batch size, while normal vLLM switches to a lower-power setup at batch 1. Details: [Why generation uses more energy](BENCHMARKS.md#why-generation-uses-more-energy).
+| vLLM 0.25.1 batch-invariant mode | 6–10% faster | 1.5–2.7× faster |
+| SGLang 0.5.19 deterministic, bf16 | 1.18–1.20× faster | 1.21–1.26× faster |
+| SGLang 0.5.19 deterministic, fp16 | 1.21–1.24× faster | 1.72–2.86× faster |
 
 Normal vLLM and SGLang are not batch-invariant: a prompt's per-step top-5 logprobs changed on 249–254 of 256 steps when it ran inside a batch of 16 or 64 instead of alone.
 
-Energy is GPU board energy (NVML). One model, one GPU type, single-GPU harness; see [`TEST_SCOPE.md`](TEST_SCOPE.md) for what was not tested.
+One model, one GPU type, single-GPU harness; see [`TEST_SCOPE.md`](TEST_SCOPE.md) for what was not tested.
 
 ### Details and raw files
 

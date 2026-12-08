@@ -53,9 +53,9 @@ Updating **public binaries and evidence** is a **LuxiDemo / GitHub** job.
 
 ## Products and what is public (for any public surface)
 
-LuxiEdge is one core engine with seven commercial products (luxiedge.com): Inference, Haplotastic, LuxiQuant Risk State
-Engine, Orbital, Catastrophe, Edge and LuxiEnergy. They are not equally validated, and most have no public binary. Never
-imply that all seven have public downloads.
+LuxiEdge is one core engine with six commercial products (luxiedge.com): LuxiEdge Inference Engine, Haplotastic, LuxiQuant
+Risk State Engine, Orbital, Catastrophe and Edge. They are not equally validated, and most have no public binary. Never
+imply that all six have public downloads.
 
 1. **Inference** - public closed-binary replay package in `downloads/luxi-replay-demo/` plus November evidence; engine
    source private; own-workload testing through a private GPU-swap evaluation. The `luxiedge-serve` binaries are a
@@ -63,7 +63,7 @@ imply that all seven have public downloads.
 2. **LuxiQuant Risk State Engine** (Risk Runtime v0.4.2) - no public download or public prices; confidential evaluation  
 3. **LuxiBook** - free public receipt and determinism demonstration (CSV BS/Black-76 + output-vector hash + Ed25519 `lxq2_` receipt)  
    Includes **LuxiSize**, the sizing calculator, in `luxirisk/` (not the LuxiQuant Risk State Engine)  
-4. **Haplotastic, Orbital, Catastrophe, Edge, LuxiEnergy** - no public package here; related research proofs only  
+4. **Haplotastic, Orbital, Catastrophe, Edge** - no public package here; related research proofs only  
 
 ## Link targets from docs
 

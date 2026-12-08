@@ -22,7 +22,7 @@ Folder names identify the hardware and workload represented by each pack.
 
 | Pack | What it shows |
 |------|----------------|
-| **[h100-7b-class-TRADE](evidence/h100-7b-class-TRADE/)** | Full 7B-class TRADE stack on H100: multi-run thr + **sustain-only NVML J/tok** (~0.63 @ seq=128, ~403 tok/s) |
+| **[h100-7b-class-TRADE](evidence/h100-7b-class-TRADE/)** | Full 7B-class TRADE stack on H100: multi-run throughput (~403 tok/s at seq=128) |
 
 Open `evidence/h100-7b-class-TRADE/START_HERE.md` first.
 
@@ -30,7 +30,7 @@ Open `evidence/h100-7b-class-TRADE/START_HERE.md` first.
 
 | Pack | What it shows |
 |------|----------------|
-| [h100-stack12-TRADE-cuda](evidence/h100-stack12-TRADE-cuda/) | Device-resident 12L stack energy (GPT-2 width) |
+| [h100-stack12-TRADE-cuda](evidence/h100-stack12-TRADE-cuda/) | Device-resident 12L stack (GPT-2 width) |
 | [h100-stack12-H2H](evidence/h100-stack12-H2H/) | 12L TRADE and PyTorch Flash comparison |
 | [h100-WNSM-free-ride](evidence/h100-WNSM-free-ride/) | WNSM free-ride under load |
 | [h100-LONGCTX-scaling](evidence/h100-LONGCTX-scaling/) | O(N) vs O(N²) memory + CUDA 32k |
@@ -43,8 +43,7 @@ Open `evidence/h100-7b-class-TRADE/START_HERE.md` first.
 ## Measurement boundaries
 
 - TRADE 7B path is **not** HF chat-quality (architecture map into TRADE kernels).
-- On the 12-layer H100 same-shape pack in [`evidence/h100-stack12-H2H`](evidence/h100-stack12-H2H/), seq 1024, PyTorch Flash fp16 wins joules per token. The recorded ratio `trade_over_pytorch_J_per_token_ratio` is 19.169052480042783. Differentiated axes elsewhere in these packs: free-ride and AUDIT, O(N) memory, and measured board energy on real 7B-scale weights.
-- Power is **GPU board** (pynvml), not wall-plug AC.
+- On the 12-layer H100 same-shape pack in [`evidence/h100-stack12-H2H`](evidence/h100-stack12-H2H/), seq 1024, PyTorch Flash fp16 is faster on this short sequence. Differentiated axes elsewhere in these packs: free-ride and AUDIT and O(N) memory. LuxiEdge makes no energy claim from these packs.
 - The sequence-length 5 result is a microbenchmark, not a current product
   result.
 - These packs are **not** LuxiBook option-pricing results.
