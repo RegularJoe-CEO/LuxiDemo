@@ -4,6 +4,10 @@ This index separates **current claims**, **working demonstrations**, and
 **historical research**. Historical packs remain available because they explain
 the development path and preserve both wins and losses.
 
+## LuxiPhase initial test, July 20-21, 2026 (hypothesis, initial evidence)
+
+[`luxiphase-initial-test-2026-07-20/`](luxiphase-initial-test-2026-07-20/) · one synthetic 8-GPU test of summed GPU board power; not a proven result, not real inference. Records behind Section 7 of the [whitepaper](../whitepaper/luxiedge-whitepaper.md). `python3 recompute.py` in that folder recomputes the headline figures (9.21x lower power variance, 693.6 W vs 228.6 W standard deviation, 4.69% lower throughput in a separate timing run).
+
 ## Inference, November 2026 (current)
 
 Overview: [`../INFERENCE.md`](../INFERENCE.md) · scope: [`../TEST_SCOPE.md`](../TEST_SCOPE.md) · package: [`../downloads/luxi-replay-demo/`](../downloads/luxi-replay-demo/)

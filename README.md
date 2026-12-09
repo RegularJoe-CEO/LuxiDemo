@@ -4,6 +4,8 @@ LuxiEdge is deterministic numerics with receipts. Every result here is scoped to
 
 ## Paper
 
+Whitepaper: [LuxiEdge: exact, repeatable, verifiable computation](whitepaper/luxiedge-whitepaper.md) (December 2026; [PDF](whitepaper/luxiedge-whitepaper.pdf), [SHA256SUMS](whitepaper/SHA256SUMS)).
+
 Methods note: [Reproducible inference across rented NVIDIA GPUs: a methods note on the November 9, 2026 GPU Swap Test](https://doi.org/10.5281/zenodo.24405251) (DOI 10.5281/zenodo.24405251).
 
 ## Try it in 30 seconds
