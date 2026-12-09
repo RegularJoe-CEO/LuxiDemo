@@ -124,6 +124,10 @@ page. LuxiRisk is the featured download.
 LuxiBook became the one free download, with LuxiSize as its sizing calculator.
 The LuxiQuant Risk State Engine is the only product with "risk" in its name.
 
+### December 9, 2026: LuxiBook v0.3.0
+
+LuxiBook v0.3.0 replaced the pricing math (`exp`, `ln` and the normal CDF) with the corrected Luxi primitives. Prices and Greeks moved in their last digits, so the `example_book.csv` output hash went from `4a21b1e7…` to `3d92aba6…`. Measured on two CPUs (an AMD EPYC Zen 4 Linux VM and an Apple M1 Pro); the GPU mode was not run on a GPU. The v0.2.1 binaries stay linked for older receipts.
+
 ## How to read old packs
 
 Use each pack’s original:
