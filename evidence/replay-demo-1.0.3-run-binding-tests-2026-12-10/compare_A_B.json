@@ -1,0 +1,35 @@
+{
+ "a": "/work/rd/tw2/A",
+ "b": "/work/rd/tw2/B",
+ "jobs": 3,
+ "jobs_outputs_identical": 3,
+ "answers": 3,
+ "answers_identical": 3,
+ "tokens_a": 72,
+ "tokens_b": 72,
+ "missing_in_b": [],
+ "engine_or_build_field_diffs": [],
+ "run_binding_field_diffs": [
+  "challenge",
+  "run_id"
+ ],
+ "jobs_signed_envelopes_identical": 0,
+ "jobs_runs_distinguishable": 3,
+ "run_bindings_a": [
+  [
+   "bound",
+   "r2-chal-3090a-5c1f0e9a77d2",
+   "R2-3090-A"
+  ]
+ ],
+ "run_bindings_b": [
+  [
+   "bound",
+   "r2-chal-3090b-0b7e44d1c9a8",
+   "R2-3090-B"
+  ]
+ ],
+ "mismatches": [],
+ "all_runs_distinguishable": true,
+ "all_outputs_identical": true
+}
