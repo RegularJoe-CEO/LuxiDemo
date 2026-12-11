@@ -1,0 +1,10 @@
+mode:         cpu
+host_simd:    avx512  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         11317
+book_price:   33842393.3390239924
+book_delta:   59.0367171404
+output_hash:  a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea
+receipt:      lxq2_TFhRAgBN34Yq8tt6VUxQHJ0-XpkrJ2ONKtHw0fKOfDX2HOR8Wm-gUp_AL8oI8qY5AfFqIm94FBJwtL8S17L5njPyGDFYEmht-2cZmPUQY-C9nLAKmD-875wUz6UcZj-zuNQDKwo  fp 185ac71ed8de7c7b  custody file
+report:       bookA_cpu.csv
+receipt_json: bookA_cpu.json

@@ -1,0 +1,15 @@
+mode:         gpu
+host_simd:    avx2  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         237
+book_price:   488338590.9188251495
+book_delta:   31.6985472660  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7
+receipt:      lxq2_TFhRAgDizzr26HmvdSW6To5U5LAYKW0p2k0kBvmd7Yj61F2c-SrKX1p7BmuXLzaZ1WOPPwLstzf_z2GevfTRoHpW63AObeMJ5ZBx-4S5sfUb1Rwvjkkkpmx9HvKGzDIcilzrKwE  fp 78307ce357484cf9  custody file
+cpu_output_hash: af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7  (observation only; not a gate)
+device:       NVIDIA A100-SXM4-80GB
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+report:       sa_gpu.csv
+receipt_json: sa_gpu.json

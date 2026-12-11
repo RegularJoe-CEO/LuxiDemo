@@ -2,7 +2,7 @@
 
 LuxiBook is the free download. It contains the option-book pricer below and [LuxiSize](#included-luxisize-sizing-calculator), the sizing calculator.
 
-Closed binaries from [luxi-quant-engine](https://github.com/RegularJoe-CEO/luxi-quant-engine) **v0.3.0**, built from engine commit `ee4aeec`, the value each binary reports as `git_sha` (`git_dirty=false`). **v0.3.0** replaces the pricing math (`exp`, `ln` and the normal CDF). Prices and Greeks change in their last digits, so every output hash changed. Measured on two CPUs on December 9, 2026: [`evidence/v0.3.0-cpu-2026-12-09/`](evidence/v0.3.0-cpu-2026-12-09/). **The v0.3.0 GPU mode has not been run on a GPU yet.** v0.2.1 and v0.2.0 stay below as history, with their own downloads and evidence. **No engine source. No NDA.**
+Closed binaries from [luxi-quant-engine](https://github.com/RegularJoe-CEO/luxi-quant-engine) **v0.3.0**, built from engine commit `ee4aeec`, the value each binary reports as `git_sha` (`git_dirty=false`). **v0.3.0** replaces the pricing math (`exp`, `ln` and the normal CDF). Prices and Greeks change in their last digits, so every output hash changed. Measured on two CPUs on December 9, 2026 ([`evidence/v0.3.0-cpu-2026-12-09/`](evidence/v0.3.0-cpu-2026-12-09/)), and in CPU and GPU mode on eight NVIDIA GPUs on December 10, 2026 ([`evidence/v0.3.0-gpu-2026-12-10/`](evidence/v0.3.0-gpu-2026-12-10/)): the same output hashes on every machine. v0.2.1 and v0.2.0 stay below as history, with their own downloads and evidence. **No engine source. No NDA.**
 
 
 **“Unsigned” here means the OS binary is not Apple-notarized / code-signed.**  
@@ -13,7 +13,7 @@ It does **not** mean the calculation receipt is unsigned. Receipts are **Ed25519
 Slower or not yet measured:
 
 - **`ln` alone is slower:** 5.9 ns vs 5.0 ns on an AMD EPYC (Zen 4) Linux VM (18%), 4.2 ns vs 3.7 ns on an Apple M1 Pro (14%). It runs once per position. One core, release build, best of 5, December 9, 2026.
-- **GPU not yet measured.** `--mode gpu` in the v0.3.0 CUDA download has not been run on an NVIDIA GPU, so there is no v0.3.0 GPU receipt. The GPU kernel carries the same math as the CPU path. Compiled as C on a CPU, the kernel source gives the CPU path's bits on 3,201,037 test lines on both machines above, but that is a CPU check of the source, not a GPU measurement. A GPU run prints `cpu_gpu_match` itself.
+- **GPU mode is not a speed claim.** On December 10, 2026, `--mode gpu` gave the CPU path's output hash on eight NVIDIA GPUs (H200, H100, A100, RTX A6000, RTX 4090, L4, RTX 5090 and RTX PRO 6000) for three books (below). That is a bit-identity result. No GPU timings are published.
 
 Better:
 
@@ -27,10 +27,11 @@ Better:
 |------|----------|--------|
 | `luxi-book-macos-arm64` | macOS Apple Silicon | CPU only |
 | `luxi-book-linux-x86_64` | Linux x86_64 | CPU only |
-| `luxi-book-linux-x86_64-cuda` | Linux x86_64 + NVIDIA | supports `--mode gpu` (not yet measured on a GPU for v0.3.0) |
+| `luxi-book-linux-x86_64-cuda` | Linux x86_64 + NVIDIA | supports `--mode gpu` (v0.3.0 measured on eight NVIDIA GPUs, December 10, 2026) |
 | `example_book.csv` | all | synthetic example book |
 | `*.sha256` | all | binary checksums (content hash of the download) |
 | [`evidence/v0.3.0-cpu-2026-12-09/`](evidence/v0.3.0-cpu-2026-12-09/) | all | v0.3.0 CPU evidence: AMD EPYC Linux, Apple M1 Pro macOS |
+| [`evidence/v0.3.0-gpu-2026-12-10/`](evidence/v0.3.0-gpu-2026-12-10/) | Linux x86_64 + NVIDIA | v0.3.0 GPU evidence: eight NVIDIA GPUs, CPU and GPU mode |
 | [`evidence/v0.2.1-phi-fix-matrix/`](evidence/v0.2.1-phi-fix-matrix/) | all | v0.2.1 history (old math): five-GPU matrix |
 | [`evidence/v0.2.0-matrix/`](evidence/v0.2.0-matrix/) | all | v0.2.0 history (determinism only) |
 
@@ -116,7 +117,7 @@ Hostile **`stress_book_a.csv`** (237 rows):
 
 This hash is **not** the signed receipt string. Two installs can share this hash and still produce **different** `lxq2_…` seals. That is intentional.
 
-### v0.3.0 measured (December 9, 2026, CPU only)
+### v0.3.0 measured on CPUs (December 9, 2026)
 
 | Machine | OS | Binary | `example_book.csv` | `stress_book_a.csv` | Report CSVs | `verify` | Stress B |
 |---------|----|--------|--------------------|---------------------|-------------|----------|----------|
@@ -125,7 +126,35 @@ This hash is **not** the signed receipt string. Two installs can share this hash
 
 Each machine's binary also verified the other machine's receipts: PASS. Stress B accepts the same two rows as v0.2.1 (`BAD_SIGMA_SUBNORMAL`, `BAD_T_SUBNORMAL`). Stored receipts, reports and logs: [`evidence/v0.3.0-cpu-2026-12-09/`](evidence/v0.3.0-cpu-2026-12-09/).
 
-**Non-claim:** two CPUs and two books. No v0.3.0 GPU result yet. Not a universal claim for every book or every SKU.
+**Non-claim:** two CPUs and two books. Not a universal claim for every book or every SKU.
+
+### v0.3.0 measured on GPUs (December 10, 2026)
+
+Eight one-GPU RunPod pods, NVIDIA driver 595.112. Each pod downloaded the two Linux binaries above from the pinned commit, checked their sha256, and ran CPU mode (`luxi-book-linux-x86_64`) and GPU mode (`luxi-book-linux-x86_64-cuda --mode gpu`) on three books. **This is a bit-identity result, not a speed claim.**
+
+| GPU | Architecture, compute capability | Host CPU | `example_book.csv` | `stress_book_a.csv` | Book A | `verify` |
+|-----|----------------------------------|----------|--------------------|---------------------|--------|----------|
+| H200 | Hopper 9.0 | Intel Xeon Platinum 8568Y+ | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| H100 80GB HBM3 | Hopper 9.0 | Intel Xeon Platinum 8468 | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| A100-SXM4-80GB | Ampere 8.0 | AMD EPYC 7742 | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| RTX A6000 | Ampere 8.6 | AMD EPYC 7543 | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| GeForce RTX 4090 | Ada 8.9 | AMD Ryzen 9 7950X | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| L4 | Ada 8.9 | AMD EPYC 7542 | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| GeForce RTX 5090 | Blackwell 12.0 | AMD EPYC 7V13 | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+| RTX PRO 6000 Blackwell Server Edition | Blackwell 12.0 | AMD EPYC 9554 | `3d92aba6…` | `af17096b…` | `a464fcfe…` | PASS |
+
+Each hash cell is the same in CPU mode and GPU mode on that machine. Book A is the February 18, 2025 Deribit BTC options trade-day book (11,317 trades) that [`reproduce.sh`](https://luxiedge.com/downloads/reproduce.sh) rebuilds from public data; v0.3.0 output hash `a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea`.
+
+- The GPU report CSVs match the CPU report CSVs except for the `mode` column. The CPU report CSVs are byte-identical to the December 9 CPU folder.
+- Changing one implied volatility in one Book A row (15th significant digit) changed the GPU output hash, and `verify` of the original receipt against the changed book returned FAIL, as it should.
+- Stress B: 13 of 15 rows refused in both modes, the same two accepted as on the CPU.
+- The CUDA download carries the kernel as PTX for compute 8.0 only, so the driver compiled it at run time on every GPU, including both Blackwell GPUs. A separate check ran the kernel's math (`exp`, `ln`, `sqrt`, normal CDF and density, Black-Scholes and Black-76 with five Greeks) on 3,201,037 test lines on each GPU: identical to the CPU reference on all eight.
+- Each GPU verified the next GPU's three GPU receipts in `--mode gpu`: 24 of 24 PASS. `verify_receipt.py` checked all 56 seals: PASS.
+- Verify a GPU receipt with `--mode gpu`. A CPU-mode `verify` of a GPU receipt reports `[FAIL] mode` by design.
+
+Stored receipts, reports, logs and scripts: [`evidence/v0.3.0-gpu-2026-12-10/`](evidence/v0.3.0-gpu-2026-12-10/).
+
+**Non-claim:** these eight GPUs, one driver branch (595.112), three books. Not a speed claim, and not a claim for other GPUs, drivers or books.
 
 ## History: v0.2.1 and v0.2.0 (old math)
 

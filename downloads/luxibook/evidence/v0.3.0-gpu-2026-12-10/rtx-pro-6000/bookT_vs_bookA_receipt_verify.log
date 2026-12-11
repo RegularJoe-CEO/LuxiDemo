@@ -1,0 +1,11 @@
+luxi-book verify
+  book:    book_tampered.csv
+  receipt: bookA_gpu.json
+
+  [OK  ] signature: Ed25519 ok · fp 36fe744af89de689
+  [FAIL] input_sha256: MISMATCH — book file differs from what was signed
+  [FAIL] output_vector_sha256: MISMATCH — re-price produced a different vector
+  [OK  ] book_price_bits: bits match re-price
+  [OK  ] mode: payload=gpu verify_mode=gpu
+
+RESULT: FAIL — do not trust this receipt for the given book.

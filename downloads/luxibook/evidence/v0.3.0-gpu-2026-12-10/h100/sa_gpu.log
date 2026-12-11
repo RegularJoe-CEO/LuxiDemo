@@ -1,0 +1,15 @@
+mode:         gpu
+host_simd:    avx512  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         237
+book_price:   488338590.9188251495
+book_delta:   31.6985472660  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7
+receipt:      lxq2_TFhRAgBN34Yq8tt6VUxQHJ0-XpkrJ2ONKtHw0fKOfDX2HOR8WpeI1PAYztLOKqvYSL1EGXslzyktuCCUVhlj3mfOqcdiVzX_QRhHFiB7j4Q2zla8cgX0bWL9knqJUVuc5IMVpQA  fp 185ac71ed8de7c7b  custody file
+cpu_output_hash: af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7  (observation only; not a gate)
+device:       NVIDIA H100 80GB HBM3
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+report:       sa_gpu.csv
+receipt_json: sa_gpu.json

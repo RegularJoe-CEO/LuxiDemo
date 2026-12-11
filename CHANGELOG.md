@@ -1,12 +1,21 @@
 # Changelog
 
+## 2026-12-10: LuxiBook v0.3.0 GPU evidence
+
+The v0.3.0 GPU mode, measured on eight NVIDIA GPUs. No binary changed. No dated evidence folder changed.
+
+| Area | Change |
+|---|---|
+| New evidence | [`downloads/luxibook/evidence/v0.3.0-gpu-2026-12-10/`](downloads/luxibook/evidence/v0.3.0-gpu-2026-12-10/): eight one-GPU RunPod pods (H200, H100, A100, RTX A6000, RTX 4090, L4, RTX 5090 and RTX PRO 6000), driver 595.112. CPU and GPU mode on `example_book.csv`, `stress_book_a.csv` and Deribit Book A (11,317 trades): the same output hashes as the CPU path and the published values. Tamper check, stress B, a 3,201,037-line kernel check on each GPU, a 24-pair cross verify, the scripts, and `SHA256SUMS` |
+| downloads/luxibook/README.md, README.md, DEMOS.md, RESULTS.md, HISTORY.md, docs/quant-finance.md, downloads/README.txt, evidence/README.md | "GPU mode not yet run" replaced by the December 10 result. GPU mode is not a speed claim |
+
 ## 2026-12-09: LuxiBook v0.3.0 (new pricing math)
 
 New download and new evidence. The v0.2.1 binaries stay linked, pinned to commit `836a992`, for checking v0.2.x receipts. No dated evidence folder changed.
 
 | Area | Change |
 |---|---|
-| Download | [`downloads/luxibook/`](downloads/luxibook/): the three `luxi-book` binaries and their `.sha256` files are now v0.3.0 (engine commit `ee4aeec`). v0.3.0 replaces `exp`, `ln` and the normal CDF, so every output hash changed. Slower: `ln` alone (18% on an AMD EPYC Zen 4, 14% on an Apple M1 Pro). Faster: pricing 1M positions on one core (4.9x and 4.6x). The GPU mode has not been run on a GPU yet. `README.md` rewritten for v0.3.0; v0.2.1 and v0.2.0 kept as history, with pinned v0.2.1 download links |
+| Download | [`downloads/luxibook/`](downloads/luxibook/): the three `luxi-book` binaries and their `.sha256` files are now v0.3.0 (engine commit `ee4aeec`). v0.3.0 replaces `exp`, `ln` and the normal CDF, so every output hash changed. Slower: `ln` alone (18% on an AMD EPYC Zen 4, 14% on an Apple M1 Pro). Faster: pricing 1M positions on one core (4.9x and 4.6x). The GPU mode was not run on a GPU that day (see 2026-12-10). `README.md` rewritten for v0.3.0; v0.2.1 and v0.2.0 kept as history, with pinned v0.2.1 download links |
 | New evidence | [`downloads/luxibook/evidence/v0.3.0-cpu-2026-12-09/`](downloads/luxibook/evidence/v0.3.0-cpu-2026-12-09/): receipts, reports, logs and `verify` output from an AMD EPYC (Zen 4) Linux VM and an Apple M1 Pro, the script that made them, a check of all 17 older published CPU receipts, and `SHA256SUMS` |
 | README.md, DEMOS.md, LUXI_SYSTEM.md, RESULTS.md, HISTORY.md, docs/quant-finance.md, downloads/README.txt, evidence/README.md, scripts/README.md, site/index.html | Point to v0.3.0 and its hash `3d92aba6…`. The v0.2.1 hash `4a21b1e7…` is labelled old math; the v0.2.1 binaries still reproduce it |
 | whitepaper/luxiedge-whitepaper.md | Separate commit: the two LuxiBook hash lines (Section 11 and Appendix A.3) give the v0.3.0 hash and name the v0.2.1 one |

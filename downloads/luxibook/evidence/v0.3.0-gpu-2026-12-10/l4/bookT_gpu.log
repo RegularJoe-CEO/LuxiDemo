@@ -1,0 +1,14 @@
+mode:         gpu
+host_simd:    avx2  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         11317
+book_price:   33842393.3390239924
+book_delta:   59.0367171404
+output_hash:  f40ef8b48c711add469a7e8cab0ab61326ee499bee4db395d0a4632e2e6c513b
+receipt:      lxq2_TFhRAgBVm1Zu7Xgi_SZWHuuSIExB4M_RSNQNIYTgPDasIWtX0KahvtDOJp2u3DS28_01yFlVObhG_wOzBalSQR_43ZMrVev6eU_qxjvupJnZGF4oLdK25PkfJy3h0BJE8GpxLww  fp 8b181c60ee529f5d  custody file
+cpu_output_hash: f40ef8b48c711add469a7e8cab0ab61326ee499bee4db395d0a4632e2e6c513b  (observation only; not a gate)
+device:       NVIDIA L4
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+report:       bookT_gpu.csv
+receipt_json: bookT_gpu.json

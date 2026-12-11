@@ -1,0 +1,16 @@
+mode:         gpu
+host_simd:    avx512  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         10
+book_price:   151.7001650784
+book_delta:   6.2871955490  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b
+receipt:      lxq2_TFhRAgAG9_8wUuieFPD53ncQf9b4v_4OSXkY1iNEb3S8yap_K2Txk18WcbfZ-hSpEDokw54ReEm2RFQumb8CzHJHLFRAkFCiNCE7cAWX8XTP7-pbp2lIdwHhRiHDC0IGFi7zewk  fp 36fe744af89de689  custody file
+cpu_output_hash: 3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b  (observation only; not a gate)
+device:       NVIDIA RTX PRO 6000 Blackwell Server Edition
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+ATM_CALL price: 1.04505835721855647e1
+report:       ex_gpu.csv
+receipt_json: ex_gpu.json

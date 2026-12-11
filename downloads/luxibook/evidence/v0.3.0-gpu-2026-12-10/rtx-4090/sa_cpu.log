@@ -1,0 +1,11 @@
+mode:         cpu
+host_simd:    avx512  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         237
+book_price:   488338590.9188251495
+book_delta:   31.6985472660  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7
+receipt:      lxq2_TFhRAgAj8lPeezQcqb7lqRc_GD_Yj2XAZMka1jGIn1LUznDiwW96Lw5tkEToecxRazZBac0yASQ8ntVxSiACG3-UouT25Oq2EI-bhFbjHOVxXqXBontREsqSKQo-wNMb8nShugw  fp eb4b67813f078e2f  custody file
+report:       sa_cpu.csv
+receipt_json: sa_cpu.json

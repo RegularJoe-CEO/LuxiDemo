@@ -1,0 +1,14 @@
+mode:         gpu
+host_simd:    avx512  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         11317
+book_price:   33842393.3390239924
+book_delta:   59.0367171404
+output_hash:  a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea
+receipt:      lxq2_TFhRAgAj8lPeezQcqb7lqRc_GD_Yj2XAZMka1jGIn1LUznDiwWpMoRvLzawvCc1tHxAw7QQNMpkQyC12l8_LIzoXNasYVP-gLgr3LA0o5bazOXtkkROsg_AHFzh7kAQ8oscc7Ag  fp eb4b67813f078e2f  custody file
+cpu_output_hash: a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea  (observation only; not a gate)
+device:       NVIDIA GeForce RTX 4090
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+report:       bookA_gpu.csv
+receipt_json: bookA_gpu.json

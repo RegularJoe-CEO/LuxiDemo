@@ -1,0 +1,15 @@
+mode:         gpu
+host_simd:    avx2  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         237
+book_price:   488338590.9188251495
+book_delta:   31.6985472660  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7
+receipt:      lxq2_TFhRAgDd5ss-t7UhNWyvV-woWDxinKV-gRxuUqKYPsOLNfy8iJOOscUhkcgUB9kSQQDtNy93S8uXMOG3tvU7CXtCRdZmIDYnl-5qpGOiZ1O0bTUMWcPPQza7Zh6oM2EHgZlL2go  fp 24689172c7a94b3c  custody file
+cpu_output_hash: af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7  (observation only; not a gate)
+device:       NVIDIA RTX A6000
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+report:       sa_gpu.csv
+receipt_json: sa_gpu.json
