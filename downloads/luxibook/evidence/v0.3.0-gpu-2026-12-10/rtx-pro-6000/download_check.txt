@@ -1,0 +1,6 @@
+download luxi-book-linux-x86_64: ok
+download luxi-book-linux-x86_64-cuda: ok
+b80c2fde4351aed0d4cb7b005cda05637564bdaac28c315a7d0b60202552128a  dl/luxi-book-linux-x86_64
+7f8e39dc1ff6b61e012d0b88872314b45dc1a5145d7ad23c24f333ab66a98c3b  dl/luxi-book-linux-x86_64-cuda
+expected b80c2fde4351aed0d4cb7b005cda05637564bdaac28c315a7d0b60202552128a  luxi-book-linux-x86_64
+expected 7f8e39dc1ff6b61e012d0b88872314b45dc1a5145d7ad23c24f333ab66a98c3b  luxi-book-linux-x86_64-cuda

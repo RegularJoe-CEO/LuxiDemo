@@ -1,0 +1,27 @@
+Published 0.2.x CPU receipts in downloads/luxibook/evidence/, checked on December 9, 2026
+Machine: Apple M1 Pro, macOS 26.6.2
+v0.2.1 binary: luxi-book-macos-arm64 sha256 3564b86f2563265ce7a7211f4513a861c75c07d9841e0503f2f9f359a55def6c (LuxiDemo commit 836a992)
+v0.3.0 binary: luxi-book-macos-arm64 sha256 c308d61c645c0543151a5c5895d84cefea1dfc60372eef0e867485204b70e796 (engine commit ee4aeec)
+Command: <binary> verify --book <example_book.csv or stress_book_a.csv> --receipt <receipt>
+
+receipt                                                    engine_version  v0.2.1  v0.3.0
+evidence/v0.2.0-matrix/a100/r_cpu.json                     0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.0-matrix/h100-a/r_cpu.json                   0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.0-matrix/h100-b/r_cpu.json                   0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.0-matrix/h200/r_cpu.json                     0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.0-matrix/macos-arm64/r_cpu.json              0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.0-matrix/rtx4090/r_cpu.json                  0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.0-matrix/rtx5090/r_cpu.json                  0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/a100/ex_cpu.json            0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/a100/sa_cpu.json            0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/h100/ex_cpu.json            0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/h100/sa_cpu.json            0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/h200/ex_cpu.json            0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/h200/sa_cpu.json            0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/rtx4090/ex_cpu.json         0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/rtx4090/sa_cpu.json         0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/rtx5090/ex_cpu.json         0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+evidence/v0.2.1-phi-fix-matrix/rtx5090/sa_cpu.json         0.2.0           PASS    RESULT: FAIL (engine version) (exit 1)
+
+v0.2.1 binary: 17 of 17 PASS
+v0.3.0 binary: 17 of 17 'RESULT: FAIL (engine version)', exit 1, pointing at the v0.2.1 download

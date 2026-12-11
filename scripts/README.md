@@ -15,7 +15,7 @@ python3 scripts/verify_v99_pack.py
 
 | Check | How |
 |-------|-----|
-| LuxiBook output hash | Run a `luxi-book` binary on `downloads/luxibook/example_book.csv`; expect `output_vector_sha256` `4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a` (see [`RESULTS.md`](../RESULTS.md)). The `lxq2_…` seal is per-install. |
+| LuxiBook output hash | Run a `luxi-book` binary on `downloads/luxibook/example_book.csv`; expect `output_vector_sha256` `3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b` with the v0.3.0 binaries, or `4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a` with the v0.2.1 binaries (see [`RESULTS.md`](../RESULTS.md)). The `lxq2_…` seal is per-install. |
 | Book binary digests | `shasum -a 256 -c downloads/luxibook/*.sha256` |
 | LuxiSize vectors | `python3 luxirisk/test-vectors/verify_receipts.py` |
 | LuxiSize binary digests | `shasum -a 256 -c luxirisk/dist/*.sha256` |

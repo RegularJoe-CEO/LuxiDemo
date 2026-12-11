@@ -1063,7 +1063,7 @@ Exit codes: 0 pass; 1 outputs differ or a record is rejected; 2 usage or input e
 | Exact GPU sum (`proofs/gpu-sum/`) | Download `data_f32.bin` from the public release `gpu-sum-2026-10-13` and run `verify.sh` (Python and NumPy): it checks the input hash, the exact total and the published result hash [9] | The stock-library errors need an NVIDIA GPU and the named libraries |
 | Kessler microphysics (`proofs/kessler-laft/`) | Rerun NCAR's public LAFT JAX translations on the public inputs and compare with the published hashes [25] | The LuxiEdge Kessler port is not public |
 | Deterministic-PairHMM | The published study and data, DOI 10.5281/zenodo.22152053 [1, 14] | |
-| LuxiBook (free demo, `downloads/luxibook/`) | Price the public 10-row example book with the closed binaries and compare the published output hash `4a21b1e7…8c97a` [27, 29] | LuxiBook is a separate free pricer and is not evidence for the LuxiQuant Risk State Engine (Section 6.2) |
+| LuxiBook (free demo, `downloads/luxibook/`) | Price the public 10-row example book with the closed binaries and compare the published output hash `3d92aba6…0d9b` (v0.3.0, December 9, 2026; the v0.2.1 binaries, kept for older receipts, give `4a21b1e7…8c97a`) [27, 29] | LuxiBook is a separate free pricer and is not evidence for the LuxiQuant Risk State Engine (Section 6.2) |
 
 A methods note on the November 9 test is published as a citable technical note, DOI 10.5281/zenodo.24405251 (Section 9.4) [1, 13].
 
@@ -1236,7 +1236,8 @@ Numbers in square brackets in the text refer to the entries below. Every entry i
 | SGP4, jax100 grid | `26eafb2b244fc1d4e24a7f561378774cf934f3976364fd7cc402853975d7175e` | 6 |
 | SGP4, starlink-382a419 grid | `42d0ca2ca598dae1553ecfae12ca8204b3dae5ceb67e9afa76e36dcb40a75c09` | 6 |
 | SGP4, 15,940-object catalog over 1,441 epochs | `a14f625475a05892277a1a198aacc79aaf18b0192c97326bbe50fcafd31f8fa3` | 6 |
-| LuxiBook public 10-row example book output | `4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a` | 11 |
+| LuxiBook public 10-row example book output, v0.3.0 | `3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b` | 11 |
+| LuxiBook public 10-row example book output, v0.2.1 (old math) | `4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a` | 11 |
 
 All links in this paper were fetched on December 9, 2026 and resolved; the two Zenodo DOI links redirect to their Zenodo records and the Intel oneMKL page loads in a browser-style fetch. The LuxiDemo evidence links are pinned to main commit 6544038. USPTO record: U.S. Patent No. 12,824,439 B1, Date of Patent Dec. 8, 2026, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12824439.
 

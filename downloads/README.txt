@@ -52,10 +52,16 @@ shasum -a 256 -c luxibook/luxi-book-macos-arm64.sha256
 ./luxibook/luxi-book-linux-x86_64-cuda price \
   --book luxibook/example_book.csv --out report.csv --receipt receipt.json --mode gpu
 
-Measured output hash on example_book.csv only:
-  4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a
+Measured output hash on example_book.csv only (v0.3.0):
+  3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b
+  CPU, 2026-12-09: AMD EPYC (Zen 4) Linux VM and Apple M1 Pro
+  (luxibook/evidence/v0.3.0-cpu-2026-12-09/).
+  CPU and GPU mode, 2026-12-10: H200, H100, A100, RTX A6000, RTX 4090, L4,
+  RTX 5090, RTX PRO 6000 (luxibook/evidence/v0.3.0-gpu-2026-12-10/).
+  v0.2.1 (old math): 4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a
   v0.2.1 matrix, 2026-08-16: H200 · H100 · A100 · RTX 5090 · RTX 4090, CPU and CUDA pricing
   paths, 20 signed receipts across two books (luxibook/evidence/v0.2.1-phi-fix-matrix/).
+  The v0.2.1 binaries listed in luxibook/README.md reproduce it.
   Not a universal GPU claim, and separate from the November inference results.
 
 Unsigned binaries: macOS right-click → Open.

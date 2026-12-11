@@ -1,0 +1,9 @@
+{
+  "reference_sha256": "204cbd2130422e1528543477d4a7c898ce0f8b90f9a5c3aacceddc2c59b0ad24",
+  "reference_ok": true,
+  "exit": 0,
+  "stderr": "device: NVIDIA RTX A6000 (cc 8.6), lines: 3201037",
+  "checker_sha256": "acb12c85226fa5e0f7de99f3d129d5f6ff09a65aedcbe97c0bd32c270f443b67",
+  "gpu_output_sha256": "204cbd2130422e1528543477d4a7c898ce0f8b90f9a5c3aacceddc2c59b0ad24",
+  "match": true
+}

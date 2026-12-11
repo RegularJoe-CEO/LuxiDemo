@@ -1,0 +1,11 @@
+mode:         cpu
+host_simd:    neon  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         237
+book_price:   488338590.9188251495
+book_delta:   31.6985472660  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7
+receipt:      lxq2_TFhRAgAeaaSK80vwvU1QkzVK8XKQHV2KEOkZrJH5s6MRehn55sJ3eNlGMKhgipnxPQruS_j2QHNsiIMJBapklnjlWn121HcPKZPTtfuQIfqYUMDvkbf-N5E4Z7RVlLafh2-XIAw  fp 41090f263fa8c681  custody file
+report:       sa_cpu.csv
+receipt_json: sa_cpu.json

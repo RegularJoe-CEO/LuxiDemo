@@ -1,0 +1,112 @@
+{
+  "label": "lb030-4090",
+  "date_utc": "2026-12-11 05:50",
+  "hostname": "63d4abd6bf64",
+  "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "host_cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_driver": "595.112.13",
+  "gpu_compute_cap": "8.9",
+  "driver_cuda_version": "13.2",
+  "cpu_binary": "luxi-book-linux-x86_64",
+  "cpu_binary_sha256": "b80c2fde4351aed0d4cb7b005cda05637564bdaac28c315a7d0b60202552128a",
+  "cuda_binary": "luxi-book-linux-x86_64-cuda",
+  "cuda_binary_sha256": "7f8e39dc1ff6b61e012d0b88872314b45dc1a5145d7ad23c24f333ab66a98c3b",
+  "example": {
+    "pin": "3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b",
+    "output_vector_sha256_cpu": "3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b",
+    "output_vector_sha256_gpu": "3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b",
+    "book_price_cpu": 151.70016507842197,
+    "book_price_gpu": 151.70016507842197,
+    "row_count": 10,
+    "report_csv_same_except_mode_column": true,
+    "report_csv_sha256": "2243aa72daf18a062e9aa5945a7c682d49f7e2c6d55221372ae9c2f2e769a066",
+    "cpu_gpu_match": true,
+    "matches_pin": true,
+    "verify_cpu": true,
+    "verify_gpu": true,
+    "gpu_receipt_cpu_hash": "3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b",
+    "gpu_log_cpu_gpu_match": [
+      "cpu_gpu_match: YES (measured)"
+    ],
+    "errors": {}
+  },
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "device_uuid": "GPU-df459ce0-8e8b-0886-db98-60782827d7a4",
+  "compute_capability": "8.9",
+  "kernel": "black_scholes_book_kernel",
+  "kernel_sha256": "4d69e7f488195679efcaae32b3249a3f39676181c74e9fc72300734ca22bf53f",
+  "cuda_build": "features=cuda; PTX sm_80; -fmad=false",
+  "phi_impl": "device port of simd_ops exp/ln/normcdf/normpdf (no CUDA libm): exp, ln table kernels; Φ from fdlibm erfc pieces in two-part arithmetic, left tail exp(−x²/2−0.5625+R/S)/(2z); one exact fma (two_prod)",
+  "engine_version": "0.3.0",
+  "git_sha": "ee4aeec0c46f84dfbe0f2d31068c55624771d989",
+  "stress_a": {
+    "pin": "af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7",
+    "output_vector_sha256_cpu": "af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7",
+    "output_vector_sha256_gpu": "af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7",
+    "book_price_cpu": 488338590.91882515,
+    "book_price_gpu": 488338590.91882515,
+    "row_count": 237,
+    "report_csv_same_except_mode_column": true,
+    "report_csv_sha256": "e92f3fbebb052abfcf96fc2572414697a07914fdcb1c31646c713504dc3e9bc6",
+    "cpu_gpu_match": true,
+    "matches_pin": true,
+    "verify_cpu": true,
+    "verify_gpu": true,
+    "gpu_receipt_cpu_hash": "af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7",
+    "gpu_log_cpu_gpu_match": [
+      "cpu_gpu_match: YES (measured)"
+    ],
+    "errors": {}
+  },
+  "book_a": {
+    "pin": "a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea",
+    "output_vector_sha256_cpu": "a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea",
+    "output_vector_sha256_gpu": "a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea",
+    "book_price_cpu": 33842393.33902399,
+    "book_price_gpu": 33842393.33902399,
+    "row_count": 11317,
+    "report_csv_same_except_mode_column": true,
+    "report_csv_sha256": "fea95245c1b17fce98c9e460c9c24e336f1f8d499577280e5ea1eefb3191d39b",
+    "cpu_gpu_match": true,
+    "matches_pin": true,
+    "verify_cpu": true,
+    "verify_gpu": true,
+    "gpu_receipt_cpu_hash": "a464fcfe316fbbde3379c7c43c4cd40c041fdce816759b4970dbf2f1ffa45aea",
+    "gpu_log_cpu_gpu_match": [
+      "cpu_gpu_match: YES (measured)"
+    ],
+    "errors": {}
+  },
+  "book_a_tamper_gpu": {
+    "price_exit": 0,
+    "output_vector_sha256_gpu": "f40ef8b48c711add469a7e8cab0ab61326ee499bee4db395d0a4632e2e6c513b",
+    "matches_pin": true,
+    "book_price_bits_same_as_real": true,
+    "verify_real_receipt_on_tampered_book_exit": 1,
+    "verify_fails_as_expected": true
+  },
+  "stress_b_cpu": {
+    "total": 15,
+    "refused": 13,
+    "accepted": [
+      "BAD_SIGMA_SUBNORMAL",
+      "BAD_T_SUBNORMAL"
+    ]
+  },
+  "stress_b_gpu": {
+    "total": 15,
+    "refused": 13,
+    "accepted": [
+      "BAD_SIGMA_SUBNORMAL",
+      "BAD_T_SUBNORMAL"
+    ]
+  },
+  "kernel_gpu_check": {
+    "match": true,
+    "reference_sha256": "204cbd2130422e1528543477d4a7c898ce0f8b90f9a5c3aacceddc2c59b0ad24",
+    "gpu_output_sha256": "204cbd2130422e1528543477d4a7c898ce0f8b90f9a5c3aacceddc2c59b0ad24",
+    "exit": 0,
+    "stderr": "device: NVIDIA GeForce RTX 4090 (cc 8.9), lines: 3201037"
+  }
+}

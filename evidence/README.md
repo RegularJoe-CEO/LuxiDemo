@@ -47,12 +47,13 @@ Not a thr/J pack. Closed binaries + measured SHA-256 on one example book:
 | Field | Value |
 |-------|--------|
 | Workload | `example_book.csv` · European BS / Black-76 · five Greeks |
-| Receipt | `4a21b1e708fa5c694bf48237df5e5bd3b94599e6273d07986283c6c6b8e3c97a` |
-| ATM_CALL | `10.4505835721856215` |
-| Boxes (current, v0.2.1) | H200 · H100 · A100 · RTX 5090 · RTX 4090, each on the CPU and CUDA pricing paths: 20 signed receipts across two books ([`../downloads/luxibook/evidence/v0.2.1-phi-fix-matrix/`](../downloads/luxibook/evidence/v0.2.1-phi-fix-matrix/)) |
+| Output vector hash (v0.3.0) | `3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b` |
+| ATM_CALL (v0.3.0) | `10.4505835721855647` |
+| Boxes (current, v0.3.0) | AMD EPYC (Zen 4) Linux VM · Apple M1 Pro, CPU ([`../downloads/luxibook/evidence/v0.3.0-cpu-2026-12-09/`](../downloads/luxibook/evidence/v0.3.0-cpu-2026-12-09/)); H200 · H100 · A100 · RTX A6000 · RTX 4090 · L4 · RTX 5090 · RTX PRO 6000, CPU and GPU mode ([`../downloads/luxibook/evidence/v0.3.0-gpu-2026-12-10/`](../downloads/luxibook/evidence/v0.3.0-gpu-2026-12-10/)) |
+| Boxes (v0.2.1, old math, hash `4a21b1e7…`) | H200 · H100 · A100 · RTX 5090 · RTX 4090, each on the CPU and CUDA pricing paths: 20 signed receipts across two books ([`../downloads/luxibook/evidence/v0.2.1-phi-fix-matrix/`](../downloads/luxibook/evidence/v0.2.1-phi-fix-matrix/)) |
 | Boxes (historical, pre-fix) | Mac Mini CPU · RunPod x86 CPU · A100 · H100 · H200 (two GPU runs each), 2026-08-15 |
 | Binaries | [`../downloads/luxibook/`](../downloads/luxibook/) |
-| Date | 2026-08-16 (v0.2.1 matrix) |
+| Date | 2026-12-09 (v0.3.0, CPU); 2026-12-10 (v0.3.0, GPU); 2026-08-16 (v0.2.1 matrix) |
 
 **Non-claim:** this book / these boxes / this kernel - not universal CPU↔GPU.
 

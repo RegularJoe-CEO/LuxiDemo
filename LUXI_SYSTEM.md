@@ -8,7 +8,7 @@ LuxiEdge is the company, not a layer. It is one core engine with six commercial 
 
 | Layer | Control point | Purpose | Current maturity |
 |---|---|---|---|
-| **LuxiQuant** | Compute | LuxiQuant Risk State Engine (Risk Runtime v0.4.2), one of LuxiEdge's commercial products | **Confidential evaluation; no public download or public prices** · free **LuxiBook** v0.2.1 demo (includes the LuxiSize sizing calculator); TestFort Dec 2025 evaluated a defined seven-function numerical-engine workload, not the current Risk State Engine |
+| **LuxiQuant** | Compute | LuxiQuant Risk State Engine (Risk Runtime v0.4.2), one of LuxiEdge's commercial products | **Confidential evaluation; no public download or public prices** · free **LuxiBook** v0.3.0 demo (includes the LuxiSize sizing calculator); TestFort Dec 2025 evaluated a defined seven-function numerical-engine workload, not the current Risk State Engine |
 | **Inference** | Execute | Reproducible inference across rented GPUs and CPUs | **Public closed-binary replay package** ([`downloads/luxi-replay-demo/`](downloads/luxi-replay-demo/)) · November 2026 R1 evidence in [`INFERENCE.md`](INFERENCE.md) · own workloads by private GPU-swap evaluation · September 2026 Qwen2-7B results are historical ([`BENCHMARKS.md`](BENCHMARKS.md)) |
 | **LuxiPak** | Schedule | Admit work after dependencies are ready and place it to reduce hold-not-work and repeated preparation | **In development** |
 

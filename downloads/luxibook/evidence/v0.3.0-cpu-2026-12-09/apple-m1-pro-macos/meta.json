@@ -1,0 +1,37 @@
+{
+  "label": "apple-m1-pro-macos",
+  "date": "2026-12-09",
+  "os": "macOS-26.6.2",
+  "machine": "arm64",
+  "binary": "luxi-book-macos-arm64",
+  "binary_sha256": "c308d61c645c0543151a5c5895d84cefea1dfc60372eef0e867485204b70e796",
+  "engine_version": "0.3.0",
+  "git_sha": "ee4aeec0c46f84dfbe0f2d31068c55624771d989",
+  "git_dirty": false,
+  "target": "aarch64-apple-darwin",
+  "host_simd": "neon",
+  "fp_contract": "off",
+  "signer_fp": "41090f263fa8c681",
+  "example": {
+    "output_vector_sha256_cpu": "3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b",
+    "book_price": 151.70016507842197,
+    "row_count": 10,
+    "report_csv_sha256": "bcce365f5c7d36d317f6f4adce19b192670ca3c0df52ed42375cb5f998788428",
+    "verify_cpu": true
+  },
+  "stress_a": {
+    "output_vector_sha256_cpu": "af17096b6031e2b81e822db13b0897a817afc1130e4163d5a67e9645b9c445b7",
+    "book_price": 488338590.91882515,
+    "row_count": 237,
+    "report_csv_sha256": "25af0b36ad7b1277d8df36cca137df752be339e91f079e23e59a4980ad9d3766",
+    "verify_cpu": true
+  },
+  "stress_b": {
+    "total": 15,
+    "refused": 13,
+    "accepted": [
+      "BAD_SIGMA_SUBNORMAL",
+      "BAD_T_SUBNORMAL"
+    ]
+  }
+}

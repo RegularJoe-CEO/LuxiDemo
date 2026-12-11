@@ -124,6 +124,14 @@ page. LuxiRisk is the featured download.
 LuxiBook became the one free download, with LuxiSize as its sizing calculator.
 The LuxiQuant Risk State Engine is the only product with "risk" in its name.
 
+### December 9, 2026: LuxiBook v0.3.0
+
+LuxiBook v0.3.0 replaced the pricing math (`exp`, `ln` and the normal CDF) with the corrected Luxi primitives. Prices and Greeks moved in their last digits, so the `example_book.csv` output hash went from `4a21b1e7…` to `3d92aba6…`. Measured on two CPUs (an AMD EPYC Zen 4 Linux VM and an Apple M1 Pro); the GPU mode was not run on a GPU that day. The v0.2.1 binaries stay linked for older receipts.
+
+### December 10, 2026: LuxiBook v0.3.0 on GPUs
+
+The v0.3.0 GPU mode was run on eight NVIDIA GPUs (H200, H100, A100, RTX A6000, RTX 4090, L4, RTX 5090 and RTX PRO 6000). It gave the CPU path's output hashes on `example_book.csv`, `stress_book_a.csv` and an 11,317-trade Deribit book, and every receipt verified. No binary changed. Evidence: [`downloads/luxibook/evidence/v0.3.0-gpu-2026-12-10/`](downloads/luxibook/evidence/v0.3.0-gpu-2026-12-10/).
+
 ## How to read old packs
 
 Use each pack’s original:

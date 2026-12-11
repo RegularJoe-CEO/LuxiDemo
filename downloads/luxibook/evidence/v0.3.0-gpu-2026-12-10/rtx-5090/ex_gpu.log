@@ -1,0 +1,16 @@
+mode:         gpu
+host_simd:    avx2  (host capability; pricing is scalar det.)
+git_sha:      ee4aeec0c46f84dfbe0f2d31068c55624771d989
+rows:         10
+book_price:   151.7001650784
+book_delta:   6.2871955490  (MIXED — see note)
+delta_note:   mixed: BS delta is d/dS, Black-76 delta is d/dF — do not add them as one risk
+output_hash:  3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b
+receipt:      lxq2_TFhRAgDsPN00INpSjIZcm4biM7-rhJqzWDwsoeR8BroAvrJPurS9YmNaEN-tR_GMYa9t42_Al9GeBLFP_PTsogE-1wXLOOGiaTwfZFxab4d9FffT-aXzbwx525tT4wLZgqrreA0  fp c0e4087bda083bbc  custody file
+cpu_output_hash: 3d92aba65f5b902c1954d337399b885878f45bb145a4320e60960cf6c4a30d9b  (observation only; not a gate)
+device:       NVIDIA GeForce RTX 5090
+kernel:      black_scholes_book_kernel
+cpu_gpu_match: YES (measured)
+ATM_CALL price: 1.04505835721855647e1
+report:       ex_gpu.csv
+receipt_json: ex_gpu.json
