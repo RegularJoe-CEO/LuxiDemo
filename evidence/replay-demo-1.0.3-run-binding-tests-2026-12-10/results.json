@@ -1,0 +1,257 @@
+[
+ {
+  "test": "make-jobs greedy",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "make-jobs sampled seed 1",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "make-jobs sampled seed 2",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "run A (greedy, challenge A) signs and verifies itself",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "run B (greedy, challenge B) signs and verifies itself",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "run A repeated with the same challenge and run id",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "3 records per run",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "luxi verify passes for every record of run A, expecting its own challenge and run id",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "luxi verify passes for every record of run B, expecting its own challenge and run id",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "outputs, token ids and fingerprints identical between run A and run B",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "signed envelopes are DISTINCT between run A and run B for every job",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "same challenge + run id + same output gives a byte-identical envelope (expected: only the challenge separates runs)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "payload carries challenge, run id, binding schema and scope",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "payload carries the requested sampling; temperature 0 request signed as 0.0 while the engine ran top_k 1 / temperature 1.0",
+  "passed": true,
+  "detail": "{\"req_max_new\": \"24\", \"req_seed\": \"2026\", \"req_temperature\": \"0.0\", \"req_top_k\": \"0\", \"req_top_p_pct\": \"100\", \"temperature\": \"1.0\", \"top_k\": \"1\"}"
+ },
+ {
+  "test": "verify rejects a record when you expect a different challenge",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "verify rejects a record when you expect a different run id",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "verify rejects a wrong trusted key",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "tamper \"payload:challenge\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"payload:run_id\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"payload:req_temperature\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"payload:req_top_p_pct\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"payload:req_top_k\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"payload:req_seed\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"payload:req_max_new\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"job-requested-seed\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: req_seed signed as 2026, job requests 7"
+ },
+ {
+  "test": "tamper \"job-requested-temp\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: req_temperature signed as 0.0, job requests 0.7"
+ },
+ {
+  "test": "tamper \"mirror\" makes verify fail",
+  "passed": true,
+  "detail": "binding: the readable challenge in the record differs from the signed one"
+ },
+ {
+  "test": "tamper \"strip\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signature: Ed25519 signature rejected"
+ },
+ {
+  "test": "tamper \"resign-forged\" makes verify fail",
+  "passed": true,
+  "detail": "call 0: signed by key a3ba1edeceb2de49..., not the trusted key c38ffa773b64dc52..."
+ },
+ {
+  "test": "untouched record still verifies",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "built-in tamper-test: original accepted, every edit rejected (21 cases)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "built-in tamper-test includes challenge, run id and sampling cases",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "compare-dirs A vs B: exit 0, all outputs identical, all runs distinguishable",
+  "passed": true,
+  "detail": "answers 3/3, tokens 72/72"
+ },
+ {
+  "test": "compare-dirs lists binding differences separately (challenge, run_id) and no engine/other differences",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "compare-dirs A vs repeat-of-A (same challenge, same run id): outputs identical but exit 1 with --require-distinct",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "without --require-distinct the same pair exits 0 (outputs are the question)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "compare (single record) A vs B: identical outputs, distinct envelopes",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "sampled runs (seed 1, seed 2) with different challenges",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "compare-dirs separates differing outputs (exit 1, mismatches listed, first mismatch located) from run-binding differences",
+  "passed": true,
+  "detail": "answers identical 0/3"
+ },
+ {
+  "test": "differing job records are reported with output_field_diffs, not hidden behind challenge differences",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "Nov 9 signed reference record (older schema) still verifies, reported as unbound",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "--require-binding rejects an older, unbound record",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "compare of an older record with itself still works",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "a record made by 1.0.2 (CPU demo, temperature 0.6) verifies with the 1.0.3 verifier",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "demo rejects challenge without run id (exit 2)",
+  "passed": true,
+  "detail": "error: --challenge / --run-id: give both a challenge and a run id (or neither)"
+ },
+ {
+  "test": "demo rejects run id without challenge (exit 2)",
+  "passed": true,
+  "detail": "error: --challenge / --run-id: give both a challenge and a run id (or neither)"
+ },
+ {
+  "test": "demo rejects challenge with a space (exit 2)",
+  "passed": true,
+  "detail": "challenge / --run-id: challenge must be 1 to 512 printable ASCII characters with no spaces"
+ },
+ {
+  "test": "demo rejects run id with illegal characters (exit 2)",
+  "passed": true,
+  "detail": "rror: --challenge / --run-id: run id must be 1 to 128 characters: letters, digits, - _ . :"
+ },
+ {
+  "test": "all engine build files byte-identical to 1.0.2",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "build_sha256 unchanged: 9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "fixtures and public key byte-identical to 1.0.2",
+  "passed": true,
+  "detail": ""
+ }
+]

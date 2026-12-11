@@ -1,0 +1,75 @@
+{
+ "device": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "compute_capability": "8.6",
+  "memory_gb": 25.3,
+  "driver": "580.65.06",
+  "torch": "2.13.0+cu129",
+  "torch_cuda": "12.9",
+  "arch": "sm_86 (RTX 30 series, RTX A6000, A40)"
+ },
+ "records": "/root/run1/records",
+ "run_binding": {
+  "schema": "luxi-run-binding-v1",
+  "challenge": "smoke-chal-0f3a9c27d41b",
+  "run_id": "SMOKE-3090-1",
+  "scope": "signature by the holder of the key over these fields; no hardware attestation; challenge freshness and run timing are not proven"
+ },
+ "jobs": 1,
+ "records_written": 1,
+ "missing": [],
+ "all_records_verify": true,
+ "verify_errors": {},
+ "signer_public_key": "50ff77550884f213419e625f2ae0ada90d0f55140702bbd53282dcfdd4483932",
+ "signing_key_file": "/root/luxi-replay-demo-1.0.3-linux-x86_64/.luxi_state/demo_signing_key.hex",
+ "greedy_mapped": {
+  "job-00-smoke": "temperature 0 = greedy: run as top_k 1, temperature 1.0 (same tokens as greedy argmax)"
+ },
+ "wall_s": 10.8,
+ "weights_checksum_s": 0.01,
+ "engine": {
+  "tokens": 64,
+  "steps": 63,
+  "prefill_s": 0.15443403198150918,
+  "decode_s": 0.7688569654128514,
+  "rows_done": 1,
+  "jobs_done": 1,
+  "pages": 795,
+  "page_MB": 7.34,
+  "pauses": 0,
+  "resumes": 0,
+  "rerun_tokens": 0,
+  "peak_active": 1,
+  "peak_pages": 1,
+  "split": true,
+  "plane_pages": 32,
+  "plane_page_MB": 5.62,
+  "wall_s": 1.0,
+  "board_J": 262.5,
+  "tok_s": 66.4,
+  "J_per_tok": 4.1018,
+  "device": "NVIDIA GeForce RTX 3090",
+  "slots": 32,
+  "maxctx": 16823,
+  "engine_sha256": "795c71736e22e2f66935e4acc91b8040120d40528b04d84ea9daedd5a5692f36",
+  "engine_mode": "LX_V20=2",
+  "jobs": 1,
+  "build": {
+   "build_sha256": "9f7931d9d5457e2f9e48241836ae741eff6100a7140d9863967f8c42417a6694",
+   "build": "luxi-replay-demo-1.0.0 gpu-gemm=cublas"
+  },
+  "deck": "default",
+  "cmb3": "default",
+  "energy": "NVML board energy counter (GPU board only, not wall)"
+ },
+ "outputs": [
+  {
+   "job_id": "job-00-smoke",
+   "call": 0,
+   "sample": 0,
+   "tokens": 64,
+   "finish": "length",
+   "text": "I need to calculate 7 multiplied by 8. \n\nFirst, I'll identify the two numbers involved in the multiplication, which are 7 and 8.\n\nNext, I'll perform the multiplication: 7 times 8 equals 56.\n\nTherefore, the final answer is 56.\n</think>\n\n**"
+  }
+ ]
+}

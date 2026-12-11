@@ -1,0 +1,29 @@
+{
+ "file": "/root/run1/records/bundle_job-00-smoke.json",
+ "trusted_key": "50ff77550884f213419e625f2ae0ada90d0f55140702bbd53282dcfdd4483932",
+ "verified": true,
+ "errors": [],
+ "calls": 1,
+ "run_binding": {
+  "status": "bound",
+  "challenge": "smoke-chal-0f3a9c27d41b",
+  "run_id": "SMOKE-3090-1",
+  "requested_sampling": {
+   "temperature": "0.0",
+   "top_p_pct": "100",
+   "top_k": "0",
+   "seed": "2026",
+   "max_new": "64"
+  }
+ },
+ "attests": [
+  "the holder of the signing key produced this payload: the prompt, every generated token id and per-step logit fingerprint, the sampling settings the engine ran, the sampling settings as requested, the challenge and the run id",
+  "the challenge and run id were known to the signer when the record was signed"
+ ],
+ "does_not_attest": [
+  "which machine, GPU or driver ran the job (no hardware attestation on rented GPUs; the device name and run_device are whatever the signing software reported)",
+  "that the run happened after the challenge was issued, or when it ran (no trusted clock)",
+  "that the answer is correct",
+  "that two runs were on different machines; distinct challenges and run ids make two signed records distinct, they do not prove separate hardware"
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "all_edits_rejected_and_original_accepted": true,
+ "results": [
+  {
+   "test": "untouched record (must be accepted)",
+   "rejected": false,
+   "reasons": []
+  },
+  {
+   "test": "change one generated token id",
+   "rejected": true,
+   "reasons": [
+    "output token hash mismatch",
+    "step Merkle root / count mismatch (a token or a logit fingerprint was changed)"
+   ]
+  },
+  {
+   "test": "change one per-step logit fingerprint",
+   "rejected": true,
+   "reasons": [
+    "step Merkle root / count mismatch (a token or a logit fingerprint was changed)"
+   ]
+  },
+  {
+   "test": "change one prompt token",
+   "rejected": true,
+   "reasons": [
+    "input hash mismatch",
+    "recorded prompt differs from the job"
+   ]
+  },
+  {
+   "test": "change the seed inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "req_seed signed as 1, job requests 2026",
+    "seed signed as 1, job says 2026",
+    "signature: Ed25519 signature rejected"
+   ]
+  },
+  {
+   "test": "change the seed in the job only",
+   "rejected": true,
+   "reasons": [
+    "seed signed as 2026, job says 1",
+    "the sampling the engine ran does not follow from the signed request (temperature 0 must run as top_k 1, temperature 1.0; every other setting must equal the request)"
+   ]
+  },
+  {
+   "test": "change the temperature in the job only",
+   "rejected": true,
+   "reasons": [
+    "temperature signed as 1.0, job says 0.1",
+    "the sampling the engine ran does not follow from the signed request (temperature 0 must run as top_k 1, temperature 1.0; every other setting must equal the request)"
+   ]
+  },
+  {
+   "test": "drop the last generated token",
+   "rejected": true,
+   "reasons": [
+    "output does not stop at an end token or max_new",
+    "output token hash mismatch",
+    "step Merkle root / count mismatch (a token or a logit fingerprint was changed)"
+   ]
+  },
+  {
+   "test": "forged: change a token, recompute every hash, re-sign with a new key (trusted key pinned)",
+   "rejected": true,
+   "reasons": [
+    "signed by key 73bb0a3d12a809d0..., not the trusted key 50ff77550884f213..."
+   ]
+  },
+  {
+   "test": "change the challenge inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "signature: Ed25519 signature rejected"
+   ]
+  },
+  {
+   "test": "change the run id inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "signature: Ed25519 signature rejected"
+   ]
+  },
+  {
+   "test": "forged: swap the challenge, recompute every hash, re-sign with a new key (trusted key pinned)",
+   "rejected": true,
+   "reasons": [
+    "signed by key 4f487432664c174c..., not the trusted key 50ff77550884f213..."
+   ]
+  },
+  {
+   "test": "change the readable challenge next to the receipts",
+   "rejected": true,
+   "reasons": [
+    "the readable challenge in the record differs from the signed one",
+    "the readable run_id in the record differs from the signed one"
+   ]
+  },
+  {
+   "test": "change the requested temperature inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "req_temperature signed as 1, job requests 0.0",
+    "signature: Ed25519 signature rejected",
+    "the sampling the engine ran does not follow from the signed request (temperature 0 must run as top_k 1, temperature 1.0; every other setting must equal the request)"
+   ]
+  },
+  {
+   "test": "change the requested top_p inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "req_top_p_pct signed as 101, job requests 100",
+    "signature: Ed25519 signature rejected",
+    "the sampling the engine ran does not follow from the signed request (temperature 0 must run as top_k 1, temperature 1.0; every other setting must equal the request)"
+   ]
+  },
+  {
+   "test": "change the requested top_k inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "req_top_k signed as 1, job requests 0",
+    "signature: Ed25519 signature rejected"
+   ]
+  },
+  {
+   "test": "change the requested seed inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "req_seed signed as 2027, job requests 2026",
+    "signature: Ed25519 signature rejected",
+    "the sampling the engine ran does not follow from the signed request (temperature 0 must run as top_k 1, temperature 1.0; every other setting must equal the request)"
+   ]
+  },
+  {
+   "test": "change the requested max_new inside the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "req_max_new signed as 65, job requests 64",
+    "signature: Ed25519 signature rejected",
+    "the sampling the engine ran does not follow from the signed request (temperature 0 must run as top_k 1, temperature 1.0; every other setting must equal the request)"
+   ]
+  },
+  {
+   "test": "change the requested sampling in the job only",
+   "rejected": true,
+   "reasons": [
+    "req_seed signed as 2026, job requests 2027"
+   ]
+  },
+  {
+   "test": "strip the binding fields from the signed receipt",
+   "rejected": true,
+   "reasons": [
+    "signature: Ed25519 signature rejected"
+   ]
+  },
+  {
+   "test": "untouched record checked against a wrong trusted key",
+   "rejected": true,
+   "reasons": [
+    "signed by key 50ff77550884f213..., not the trusted key d071a600eef8dca2..."
+   ]
+  }
+ ],
+ "file": "/root/run1/records/bundle_job-00-smoke.json",
+ "trusted_key": "50ff77550884f213419e625f2ae0ada90d0f55140702bbd53282dcfdd4483932"
+}
