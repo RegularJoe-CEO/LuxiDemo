@@ -22,6 +22,14 @@ the receipt, the job, the readable copy, stripped, or re-signed with another key
 differing outputs apart from binding differences; 1.0.2 and Nov 9 records still verify (reported unbound); arguments are validated;
 engine files, `build_sha256`, fixtures and the public key are byte-identical to 1.0.2.
 
-## Not tested
-- `luxi run` on a GPU (`lx_evalrun`). It signs through the same receipt module, which the CPU path proves is wrapped, but a
-  one-job GPU smoke test is still needed before release.
+## GPU smoke test (2026-12-11, `gpu_smoke_rtx3090_2026-12-11/`)
+One RTX 3090 (24 GB, driver 580.65.06, compute capability 8.6), one pod reached over SSH/TCP, terminated afterwards. The package was the
+tarball from this branch (sha256 `96efc2f8...c9a`, checked on the pod). One greedy job (`temperature 0`, `max_new` 64) through `luxi run --device gpu`
+with `--challenge smoke-chal-0f3a9c27d41b --run-id SMOKE-3090-1`, then a second run of the same job with `smoke-chal-7be1d5a2c940` / `SMOKE-3090-2`.
+- The GPU runner (`lx_evalrun`) signs through the wrapped receipt module: the signed payload carries `challenge`, `run_id`, `binding_schema`,
+  `binding_scope` and `req_*` (request signed as `req_temperature=0.0`, engine ran `temperature=1.0`, `top_k=1`).
+- `luxi verify --require-binding --expect-challenge ... --expect-run-id ...` exits 0 on the record (`verify1.json`); a wrong expected challenge exits 1;
+  `tamper-test` rejected every edit (`tamper1.json`, 20 rejected edits plus the untouched record accepted).
+- Run 1 vs run 2: 64 tokens each, outputs identical, signed envelopes distinct, `compare-dirs --require-distinct` exit 0 (`compare12.json`).
+- Signed with a throwaway key created on the pod (public key `50ff7755...3932`). The prompt is a trivial test question.
+This shows the signing path works on a GPU. It is not a cross-hardware result.

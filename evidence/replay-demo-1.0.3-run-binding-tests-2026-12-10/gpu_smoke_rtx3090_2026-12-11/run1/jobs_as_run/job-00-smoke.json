@@ -1,0 +1,54 @@
+{
+ "job_id": "job-00-smoke",
+ "sampling": {
+  "temperature": "1.0",
+  "top_k": 1,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 64,
+  "eos": [
+   151643
+  ]
+ },
+ "calls": [
+  {
+   "n_samples": 1,
+   "segments": [
+    {
+     "kind": "text",
+     "text": "<｜begin▁of▁sentence｜><｜User｜>What is 7 times 8? Answer briefly.<｜Assistant｜><think>\n",
+     "tokens": [
+      151646,
+      151644,
+      3838,
+      374,
+      220,
+      22,
+      3039,
+      220,
+      23,
+      30,
+      21806,
+      26753,
+      13,
+      151645,
+      151648,
+      198
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [],
+ "note": "made by luxi make-jobs 1.0.3; prompt_sha256 0e65a8667334893e3689e585a7a1fe2e2b0d752cd3b2bf9783f5623a960123f7",
+ "sampling_requested": {
+  "temperature": 0,
+  "top_k": 0,
+  "top_p_pct": 100,
+  "seed": 2026,
+  "max_new": 64,
+  "eos": [
+   151643
+  ]
+ }
+}

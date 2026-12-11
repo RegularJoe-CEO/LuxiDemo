@@ -1,0 +1,35 @@
+{
+ "a": "/root/run1/records",
+ "b": "/root/run2/records",
+ "jobs": 1,
+ "jobs_outputs_identical": 1,
+ "answers": 1,
+ "answers_identical": 1,
+ "tokens_a": 64,
+ "tokens_b": 64,
+ "missing_in_b": [],
+ "engine_or_build_field_diffs": [],
+ "run_binding_field_diffs": [
+  "challenge",
+  "run_id"
+ ],
+ "jobs_signed_envelopes_identical": 0,
+ "jobs_runs_distinguishable": 1,
+ "run_bindings_a": [
+  [
+   "bound",
+   "smoke-chal-0f3a9c27d41b",
+   "SMOKE-3090-1"
+  ]
+ ],
+ "run_bindings_b": [
+  [
+   "bound",
+   "smoke-chal-7be1d5a2c940",
+   "SMOKE-3090-2"
+  ]
+ ],
+ "mismatches": [],
+ "all_runs_distinguishable": true,
+ "all_outputs_identical": true
+}
