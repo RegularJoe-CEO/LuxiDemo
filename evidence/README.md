@@ -8,6 +8,26 @@ the development path and preserve both wins and losses.
 
 [`luxiphase-initial-test-2026-07-20/`](luxiphase-initial-test-2026-07-20/) · one synthetic 8-GPU test of summed GPU board power; not a proven result, not real inference. Records behind Section 7 of the [whitepaper](../whitepaper/luxiedge-whitepaper.md). `python3 recompute.py` in that folder recomputes the headline figures (9.21x lower power variance, 693.6 W vs 228.6 W standard deviation, 4.69% lower throughput in a separate timing run).
 
+## Inference, December 2026 (current)
+
+### Qwen4-35B-A3B on the Luxi engine - 2026-12-12 to 2026-12-18
+
+[`qwen4-35b-a3b-2026-12/`](qwen4-35b-a3b-2026-12/) · summary only: the per-run records, logs and scripts are in LuxiEdge's private engine repository; no binary for this model
+
+- Same tokens and per-step logit fingerprints as the H100 reference on 7 single-GPU NVIDIA models, 2- and 4-GPU splits, a split across two data centers, an H100 to RTX 4090 to CPU handoff, 8 CPU models, one AMD Instinct MI350X, an RTX PRO 6000 and an L40S on Amazon Web Services, and a 262,144-token prompt
+- Speed against vLLM normal and exact modes on the same pods; Luxi is slower than vLLM normal mode on typical serving loads
+- Public page: https://luxiedge.com/proof#qwen4-35b-a3b
+
+## Haplotastic, December 2026
+
+### Calling step, same VCF bytes across GPU models and clouds - 2026-12-09 and 2026-12-18
+
+[`haplotastic-calling-step-cross-gpu-2026-12/`](haplotastic-calling-step-cross-gpu-2026-12/) · summary only: the per-machine logs, VCFs and build records are in LuxiEdge's private repositories; no Haplotastic package
+
+- HG002 chromosome 20, 30x: the same final VCF (118,061 records, body md5 `0dfd53b3a1aeefa2361b70e1989a2bdf`) on six NVIDIA GPU models plus a MIG slice, Intel and AMD hosts, RunPod and Amazon Web Services
+- The calling step only; the later filter and CNN steps were not rerun across GPU models
+- Speed and accuracy against GATK: https://luxiedge.com/haplotastic
+
 ## Inference, November 2026 (current)
 
 Overview: [`../INFERENCE.md`](../INFERENCE.md) · scope: [`../TEST_SCOPE.md`](../TEST_SCOPE.md) · package: [`../downloads/luxi-replay-demo/`](../downloads/luxi-replay-demo/)
