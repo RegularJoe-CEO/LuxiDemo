@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18: Qwen4-35B-A3B and Haplotastic summaries
+
+Two new summary folders. No binary changed. No dated evidence folder changed.
+
+| Area | Change |
+|---|---|
+| New evidence | [`evidence/qwen4-35b-a3b-2026-12/`](evidence/qwen4-35b-a3b-2026-12/): Qwen4-35B-A3B on the Luxi engine, December 12 to 18, 2026 (same bytes on 8 NVIDIA GPU models, 8 CPU models, one AMD GPU, Amazon Web Services and the full 262,144-token context; speed against vLLM normal and exact modes; first-run compile cache) |
+| New evidence | [`evidence/haplotastic-calling-step-cross-gpu-2026-12/`](evidence/haplotastic-calling-step-cross-gpu-2026-12/): the Haplotastic calling step wrote the same HG002 chromosome 20 VCF bytes on six NVIDIA GPU models plus a MIG slice, on RunPod and Amazon Web Services (December 9 and 18, 2026) |
+| README.md, INFERENCE.md, evidence/README.md | Links to both summaries; the Haplotastic row now points to its summary |
+
 ## 2026-12-10: LuxiBook v0.3.0 GPU evidence
 
 The v0.3.0 GPU mode, measured on eight NVIDIA GPUs. No binary changed. No dated evidence folder changed.

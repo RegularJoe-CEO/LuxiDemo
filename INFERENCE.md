@@ -7,9 +7,22 @@ LuxiEdge Inference is built for reproducible inference across rented GPUs and CP
 | Run a real replay yourself (Linux x86_64, NVIDIA GPU or CPU) | [`downloads/luxi-replay-demo/`](downloads/luxi-replay-demo/): closed-binary package, checksums, license, exact commands |
 | Inspect the November 9 nine-GPU result | [`evidence/r1-distill-7b-gpu-swap-2026-11-09/`](evidence/r1-distill-7b-gpu-swap-2026-11-09/): per-GPU result files, the 17 signed H100 NVL records, the per-GPU signed records recovered on November 10, the public key, an offline verifier, and a statement of what is still not public |
 | Inspect how the public package was tested | [`evidence/r1-replay-package-1.0.1-2026-11-10/`](evidence/r1-replay-package-1.0.1-2026-11-10/) (1.0.1) and [`evidence/r1-replay-package-2026-11-10/`](evidence/r1-replay-package-2026-11-10/) (1.0.0) |
+| Inspect the December 2026 Qwen4-35B-A3B result | [`evidence/qwen4-35b-a3b-2026-12/`](evidence/qwen4-35b-a3b-2026-12/): summary of the identity, split, CPU, AMD GPU, Amazon Web Services and 262K tests and the speed race against vLLM (records are private; no binary for this model) |
 | Test the engine on your own model, workload or GPUs | Private GPU-swap evaluation: https://luxiedge.com/contact#gpu-swap-evaluation |
 
 There is no browser inference demo, and the finance demos (LuxiBook, LuxiSize) are not this inference engine. The old `luxiedge-serve` binary in [`downloads/`](downloads/) is a historical API toy with a toy generate path, not the current reasoning engine.
+
+## December 2026: Qwen4-35B-A3B (internal measurement)
+
+Qwen/Qwen4-35B-A3B (Apache-2.0, December 2026, mixture of experts, 262,144-token context) in an 8-bit W8A8 file on the Luxi engine, December 12 to 18, 2026.
+
+- Every generated token and every step's logit fingerprint matched the H100 reference on one GPU (H100, B200, RTX PRO 6000, A100, L40S, A40, RTX A6000), split across 2 or 4 GPUs (A100s and RTX 4090s) and across two data centers, with an answer handed from an H100 to 2 RTX 4090s to a CPU, on 8 Intel and AMD CPU models, and on a 262,144-token prompt on 10 H100 pods, a B200 and an A100.
+- One AMD GPU, an Instinct MI350X, gave the same bytes; it is not yet tuned for speed.
+- On Amazon Web Services (December 18), an RTX PRO 6000 and an L40S gave the same bytes as on RunPod, on AWS's newer driver.
+- vLLM's answers did not repeat: in normal mode 13 runs gave 13 different answer sets, and its exact mode repeated itself on one GPU but gave 0 identical answers between an H100 and a B200.
+- Speed: Luxi is slower than vLLM normal mode on typical serving loads and was faster than vLLM exact (batch-invariant) mode in 25 of 26 cells of the December 15 race. A fresh machine pays a one-time kernel compile cost on its first run; shipping the compiled cache with the engine removes it (first 250-problem GSM8K run on an H100: 29.3 s instead of 341.4 s, same tokens).
+
+Summary, tables and limits: [`evidence/qwen4-35b-a3b-2026-12/README.md`](evidence/qwen4-35b-a3b-2026-12/README.md). Public page: [luxiedge.com/proof, section 04](https://luxiedge.com/proof#qwen4-35b-a3b).
 
 ## November 2026: DeepSeek-R1-Distill-Qwen-7B, frozen engine v27
 
