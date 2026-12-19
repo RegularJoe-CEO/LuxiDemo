@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18: Qwen4-35B-A3B first run per GPU type
+
+One new summary folder. No binary changed. No dated evidence folder changed.
+
+| Area | Change |
+|---|---|
+| New evidence | [`evidence/qwen4-35b-a3b-first-run-cache-2026-12-18/`](evidence/qwen4-35b-a3b-first-run-cache-2026-12-18/): a compiled GPU kernel cache for each GPU type (A40 and RTX A6000, L40S, A100, RTX PRO 6000, H100, B200) removes most of the first-run compile time; same tokens on every GPU |
+| README.md, INFERENCE.md, evidence/README.md | Links to the new summary; the INFERENCE.md first-run line now gives the time for each GPU type |
+
 ## 2026-12-18: Qwen4-35B-A3B and Haplotastic summaries
 
 Two new summary folders. No binary changed. No dated evidence folder changed.

@@ -20,7 +20,7 @@ Qwen/Qwen4-35B-A3B (Apache-2.0, December 2026, mixture of experts, 262,144-token
 - One AMD GPU, an Instinct MI350X, gave the same bytes; it is not yet tuned for speed.
 - On Amazon Web Services (December 18), an RTX PRO 6000 and an L40S gave the same bytes as on RunPod, on AWS's newer driver.
 - vLLM's answers did not repeat: in normal mode 13 runs gave 13 different answer sets, and its exact mode repeated itself on one GPU but gave 0 identical answers between an H100 and a B200.
-- Speed: Luxi is slower than vLLM normal mode on typical serving loads and was faster than vLLM exact (batch-invariant) mode in 25 of 26 cells of the December 15 race. A fresh machine pays a one-time kernel compile cost on its first run; shipping the compiled cache with the engine removes it (first 250-problem GSM8K run on an H100: 29.3 s instead of 341.4 s, same tokens).
+- Speed: Luxi is slower than vLLM normal mode on typical serving loads and was faster than vLLM exact (batch-invariant) mode in 25 of 26 cells of the December 15 race. A fresh machine pays a one-time kernel compile cost on its first run; shipping a compiled cache for each GPU type with the engine removes most of it. First 250-problem GSM8K run in a new process: H100 29.5 s instead of 341.1 s, B200 21.2 s instead of 182.7 s, RTX PRO 6000 30.7 s instead of 444.4 s, A100 37.6 s instead of 550.2 s, and 105 to 113 s instead of 387 to 461 s on the 48 GB L40S, A40 and RTX A6000 (smaller batch); same tokens on every GPU ([per-GPU summary](evidence/qwen4-35b-a3b-first-run-cache-2026-12-18/README.md)).
 
 Summary, tables and limits: [`evidence/qwen4-35b-a3b-2026-12/README.md`](evidence/qwen4-35b-a3b-2026-12/README.md). Public page: [luxiedge.com/proof, section 04](https://luxiedge.com/proof#qwen4-35b-a3b).
 

@@ -18,6 +18,14 @@ the development path and preserve both wins and losses.
 - Speed against vLLM normal and exact modes on the same pods; Luxi is slower than vLLM normal mode on typical serving loads
 - Public page: https://luxiedge.com/proof#qwen4-35b-a3b
 
+### Qwen4-35B-A3B first run on a fresh machine, per GPU type - 2026-12-18
+
+[`qwen4-35b-a3b-first-run-cache-2026-12-18/`](qwen4-35b-a3b-first-run-cache-2026-12-18/) · summary only: the per-run records, logs and the compiled caches are in LuxiEdge's private engine repository; no binary for this model
+
+- With a compiled GPU kernel cache for each GPU type, the first 250-problem GSM8K run in a new process took 21.2 to 37.6 s instead of 182.7 to 550.2 s on the B200, H100, RTX PRO 6000 and A100, and 105 to 113 s instead of 387 to 461 s on the 48 GB L40S, A40 and RTX A6000
+- Same tokens as the reference and as the run that compiled from scratch on all 7 GPU models
+- Public page: https://luxiedge.com/proof#qwen4-35b-a3b
+
 ## Haplotastic, December 2026
 
 ### Calling step, same VCF bytes across GPU models and clouds - 2026-12-09 and 2026-12-18
