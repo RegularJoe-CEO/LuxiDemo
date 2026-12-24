@@ -1,5 +1,7 @@
 # LuxiEdge
 
+<a href="https://platform.picknmixai.com"><img src="assets/badges/picknmixai-trusted-partner-platform-transparent-400px.png" alt="PicknMix AI Trusted Partner 2026 - Platform Provider" width="120"></a>
+
 LuxiEdge is deterministic numerics with receipts. Every result here is scoped to a named workload, environment, comparator, and evidence artifact; there is no universal determinism or accuracy guarantee. Output hashes identify computation bytes. Signed receipts bind a payload to a key. Reference checks test numerical agreement. None is a substitute for the others. The proof sections are the measurements. Stock position gaps on the catalogs below are sub-millimeter, and some Luxi f64 sweeps do not share one hash.
 
 ## Paper
