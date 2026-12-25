@@ -36,6 +36,15 @@ the development path and preserve both wins and losses.
 - The calling step only; the later filter and CNN steps were not rerun across GPU models
 - Speed and accuracy against GATK: https://luxiedge.com/haplotastic
 
+### Long-read Gate 2, same chr21 VCF bytes on an A100 GPU and on CPUs - 2026-12-25
+
+[`haplotastic-longread-gate2-2026-12-25/`](haplotastic-longread-gate2-2026-12-25/) · summary only: the per-run logs, VCFs and build records are in LuxiEdge's private repositories; no Haplotastic package
+
+- HG002 PacBio HiFi Revio 48x chromosome 21 (133,605 reads, 762,798 pair-HMM comparisons): the same VCF md5 `2c81a2197dec54830c86fbfd0f19aac3` from the Python reference, the Mac mini M2 Pro CPU (ARM), the Linux x86 CPU (AMD EPYC 7742), and one NVIDIA A100 SXM 80GB, across 4, 8, 16 and 32 threads
+- Measured chr21 time: 7.6 to 8.7 s on the A100 at 16 threads; 19.9 s CPU-only on Linux x86 at 32 threads; 5,722 s for the Python reference on the Mac mini M2 Pro
+- Projected from chr21 (~1.4% of genome), not yet measured whole-genome: about 9 to 10 minutes on 1x A100 with 16 threads
+- Public page: https://luxiedge.com/haplotastic
+
 ## Inference, November 2026 (current)
 
 Overview: [`../INFERENCE.md`](../INFERENCE.md) · scope: [`../TEST_SCOPE.md`](../TEST_SCOPE.md) · package: [`../downloads/luxi-replay-demo/`](../downloads/luxi-replay-demo/)
