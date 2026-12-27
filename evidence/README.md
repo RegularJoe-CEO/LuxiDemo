@@ -42,7 +42,16 @@ the development path and preserve both wins and losses.
 
 - HG002 PacBio HiFi Revio 48x chromosome 21 (133,605 reads, 762,798 pair-HMM comparisons): the same VCF md5 `2c81a2197dec54830c86fbfd0f19aac3` from the Python reference, the Mac mini M2 Pro CPU (ARM), the Linux x86 CPU (AMD EPYC 7742), and one NVIDIA A100 SXM 80GB, across 4, 8, 16 and 32 threads
 - Measured chr21 time: 7.6 to 8.7 s on the A100 at 16 threads; 19.9 s CPU-only on Linux x86 at 32 threads; 5,722 s for the Python reference on the Mac mini M2 Pro
-- Projected from chr21 (~1.4% of genome), not yet measured whole-genome: about 9 to 10 minutes on 1x A100 with 16 threads
+- Whole-genome time was measured later the same day: see the next entry (the earlier projection from chr21 is superseded)
+- Public page: https://luxiedge.com/haplotastic
+
+### Long-read whole-genome calling, measured - 2026-12-25
+
+[`haplotastic-longread-wholegenome-2026-12-25/`](haplotastic-longread-wholegenome-2026-12-25/) · summary only: the per-run logs and build records are in LuxiEdge's private repositories; no Haplotastic package
+
+- HG002 against GRCh38, AMD EPYC 9335 server (13.6-CPU allocation), 14 threads, one NVIDIA RTX PRO 4500 Blackwell, median of 5 runs from an aligned, sorted BAM to the VCF
+- PacBio HiFi Revio 48x: 20.5 s GPU-assisted, 38.4 s CPU only; Oxford Nanopore R10.4.1 one flow cell: 43.9 s and 89.4 s
+- Same VCF bytes in all 286 timed runs on three pods; GPU-assisted decompression was faster on the tested server configurations and slower on the tested desktop configuration; CPU decompression remains the default; long-read accuracy not published
 - Public page: https://luxiedge.com/haplotastic
 
 ## Inference, November 2026 (current)
