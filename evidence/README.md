@@ -54,6 +54,15 @@ the development path and preserve both wins and losses.
 - Same VCF bytes in all 286 timed runs on three pods; GPU-assisted decompression was faster on the tested server configurations and slower on the tested desktop configuration; CPU decompression remains the default; long-read accuracy not published
 - Public page: https://luxiedge.com/haplotastic
 
+### Long-read caller update - 2026-12-28
+
+[`haplotastic-longread-caller-update-2026-12-28/`](haplotastic-longread-caller-update-2026-12-28/) · summary only; no Haplotastic package
+
+- SNP genotypes chosen after phasing; sites with two different variant bases called; a truth-free batch check on every PacBio HiFi run (warns outside a 40% to 60% short share; flagged all three runs of a 2022 pre-release batch and none of the 2023 and 2024 runs)
+- Same VCF across thread counts; Python reference = C++ engine; whole-genome HG002 VCFs identical on two AMD servers (with and without AVX-512) and with CPU or GPU decompression
+- Speed on one shared server (AMD EPYC 7B13, 14 threads, median of five): PacBio HiFi 67.3 s against 55.7 s for the December 25 build (CPU decompression), Nanopore 97.0 s against 92.4 s; the December 25 server has not been re-measured; long-read accuracy not published
+- Public page: https://luxiedge.com/haplotastic
+
 ## Inference, November 2026 (current)
 
 Overview: [`../INFERENCE.md`](../INFERENCE.md) · scope: [`../TEST_SCOPE.md`](../TEST_SCOPE.md) · package: [`../downloads/luxi-replay-demo/`](../downloads/luxi-replay-demo/)
